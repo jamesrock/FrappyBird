@@ -11,7 +11,7 @@ const config = {
   parent: 'phaser-container',
   width: size,
   height: (size*(3/2)),
-  backgroundColor: 'blue',
+  backgroundColor: '0X7BC5CD',
   pixelArt: true,
   scale: {
     zoom: 4

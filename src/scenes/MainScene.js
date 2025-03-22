@@ -6,15 +6,15 @@ export class MainScene extends Scene {
   };
   init() {
       
-    this.ball = this.physics.add.image(100, -200, 'spritesheet', 'frappy-1');
-    this.ball.setGravityY(300);
+    this.frappy = this.physics.add.image(100, -200, 'spritesheet', 'frappy-1');
+    this.frappy.setGravityY(300);
 
     let groundX = this.sys.game.config.width/2;
-    let groundY = this.sys.game.config.height*.95;
-    this.ground = this.physics.add.image(groundX, groundY, 'spritesheet', 'floor');
+    let groundY = this.sys.game.config.height-20;
+    this.floor = this.physics.add.image(groundX, groundY, 'spritesheet', 'floor');
 
-    this.physics.add.collider(this.ball, this.ground);
-    this.ground.setImmovable();
+    this.physics.add.collider(this.frappy, this.floor);
+    this.floor.setImmovable();
 
     this.input.on('pointerdown', this.jump, this);
 
@@ -27,7 +27,7 @@ export class MainScene extends Scene {
   };
   jump() {
     
-    this.ball.setVelocityY(-100);
+    this.frappy.setVelocityY(-100);
     this.sound.play('wing');
 
   };
