@@ -7,12 +7,12 @@ import { SplashScene } from './scenes/SplashScene';
 const config = {
   type: Phaser.AUTO,
   parent: 'phaser-container',
-  width: 800,
-  height: 800,
+  width: 200,
+  height: 200,
   backgroundColor: 'blue',
+  pixelArt: true,
   scale: {
-    // mode: Phaser.Scale.FIT,
-    // autoCenter: Phaser.Scale.CENTER_BOTH
+    zoom: 4
   },
   physics: {
     default: 'arcade',
