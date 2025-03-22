@@ -4,11 +4,13 @@ import { GameOverScene } from './scenes/GameOverScene';
 import { MainScene } from './scenes/MainScene';
 import { SplashScene } from './scenes/SplashScene';
 
+const size = 200;
+
 const config = {
   type: Phaser.AUTO,
   parent: 'phaser-container',
-  width: 200,
-  height: 200,
+  width: size,
+  height: (size*(3/2)),
   backgroundColor: 'blue',
   pixelArt: true,
   scale: {

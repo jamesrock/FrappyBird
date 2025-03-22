@@ -12,7 +12,6 @@ export class MainScene extends Scene {
     let groundX = this.sys.game.config.width/2;
     let groundY = this.sys.game.config.height*.95;
     this.ground = this.physics.add.image(groundX, groundY, 'spritesheet', 'floor');
-    this.ground.displayWidth = this.sys.game.config.width;
 
     this.physics.add.collider(this.ball, this.ground);
     this.ground.setImmovable();
@@ -28,7 +27,7 @@ export class MainScene extends Scene {
   };
   jump() {
     
-    this.ball.setVelocityY(-200);
+    this.ball.setVelocityY(-100);
     this.sound.play('wing');
 
   };
