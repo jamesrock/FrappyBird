@@ -17,8 +17,15 @@ export class Main extends Scene {
 
     const background = this.add.image(0, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
     this.add.image(background.width, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
+
+    this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1 });
     
-    this.frappy = this.physics.add.image(100, 0, 'spritesheet', 'frappy-1');
+    // this.frappy = this.physics.add.image(100, 0, 'spritesheet', 'frappy-1');
+    this.frappy = this.physics.add.sprite(0, 0, 'frappy');
+
+    this.frappy.setSize(17, 12);
+    this.frappy.setOffset(0, 0);
+    this.frappy.play('fly');
 
     const pipe1Top = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     const pipe1Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0);
@@ -185,7 +192,7 @@ export class Main extends Scene {
 	};
   setScene(scene) {
 
-    console.log(`setScene(${scene})`);
+    // console.log(`setScene(${scene})`);
 
     this.scene = scene;
 
