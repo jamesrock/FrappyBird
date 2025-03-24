@@ -18,7 +18,7 @@ export class Preloader extends Scene {
   };
   create() {
     
-    this.scene.start('Opener');
+    this.scene.start('Main');
 
   };
 };
