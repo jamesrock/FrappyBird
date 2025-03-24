@@ -23,9 +23,7 @@ export class Main extends Scene {
     // this.frappy = this.physics.add.image(100, 0, 'spritesheet', 'frappy-1');
     this.frappy = this.physics.add.sprite(0, 0, 'frappy');
 
-    this.frappy.setSize(17, 12);
-    this.frappy.setOffset(0, 0);
-    this.frappy.play('fly');
+    this.frappy.setSize(17, 12).setOffset(0, 0);
 
     const pipe1Top = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     const pipe1Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0);
@@ -53,12 +51,13 @@ export class Main extends Scene {
         return;
       };
       this.sound.play('hit');
+      this.frappy.stop();
       this.dead = true;
       this.setScene('gameover');
     };
 
     this.floors.forEach((floor) => {
-      this.physics.add.collider(this.frappy, floor);
+      this.physics.add.collider(this.frappy, floor, hitHandler);
       floor.setImmovable();
     });
 
@@ -181,7 +180,7 @@ export class Main extends Scene {
       return;
     };
     
-    this.frappy.setVelocityY(-125);
+    this.frappy.setVelocityY(-130);
     this.sound.play('wing');
 
   };
@@ -233,7 +232,7 @@ export class Main extends Scene {
       break;
       case 'play':
         this.paused = false;
-        this.frappy.setGravityY(350);
+        this.frappy.setGravityY(300);
       break;
     };
 
@@ -252,6 +251,7 @@ export class Main extends Scene {
 
     this.dead = false;
     this.paused = true;
+    this.frappy.play('fly');
 
   };
 	PIPE_MIN_Y = 25;
