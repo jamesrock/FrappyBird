@@ -1,7 +1,7 @@
 export const spritesheet = {
   frames: [
     {
-      filename: 'medal-bronze',
+      filename: 'medal-0',
       frame: {
         x: 189,
         y: 120,
@@ -10,7 +10,7 @@ export const spritesheet = {
       }
     },
     {
-      filename: 'medal-silver',
+      filename: 'medal-1',
       frame: {
         x: 212,
         y: 120,
@@ -19,7 +19,7 @@ export const spritesheet = {
       }
     },
     {
-      filename: 'medal-gold',
+      filename: 'medal-2',
       frame: {
         x: 189,
         y: 143,
@@ -28,7 +28,7 @@ export const spritesheet = {
       }
     },
     {
-      filename: 'medal-platinum',
+      filename: 'medal-3',
       frame: {
         x: 212,
         y: 143,

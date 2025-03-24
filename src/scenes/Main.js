@@ -9,21 +9,21 @@ export class Main extends Scene {
   constructor() {
     super('Main');
   };
-  init() {
-    console.log('Main.init');
-    this.dead = false;
-  };
   create() {
 
     const background = this.add.image(0, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
     this.add.image(background.width, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
 
     this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1 });
+    this.anims.create({ key: 'number', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'digit-', end: 9, zeroPad: 0 }), repeat: 0 });
+    this.anims.create({ key: 'medal', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'medal-', end: 3, zeroPad: 0 }), repeat: 0 });
     
-    // this.frappy = this.physics.add.image(100, 0, 'spritesheet', 'frappy-1');
     this.frappy = this.physics.add.sprite(0, 0, 'frappy');
-
     this.frappy.setSize(17, 12).setOffset(0, 0);
+
+    this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
+    this.point.displayHeight = this.sys.game.config.height;
+    this.point.alpha = 0.25;
 
     const pipe1Top = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     const pipe1Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0);
@@ -35,6 +35,9 @@ export class Main extends Scene {
     const pipe3Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0);
 
     this.pipes = [[pipe1Top, pipe1Bottom], [pipe2Top, pipe2Bottom], [pipe3Top, pipe3Bottom]];
+
+    this.score = this.add.sprite(this.sys.game.config.width/2, 30, 'score');
+    this.score.setTexture('spritesheet', 'digit-0');
 
     const floor1 = this.physics.add.image(0, 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
     const floor2 = this.physics.add.image((floor1.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
@@ -55,6 +58,15 @@ export class Main extends Scene {
       this.dead = true;
       this.setScene('gameover');
     };
+
+    const pointHandler = () => {
+      this.points += 1;
+      this.score.setTexture('spritesheet', `digit-${this.points}`);
+      this.sound.play('point');
+      this.point.x = (this.pipes[1][0].x + this.pipes[1][0].width) + 15;
+    };
+
+    this.physics.add.collider(this.frappy, this.point, pointHandler);
 
     this.floors.forEach((floor) => {
       this.physics.add.collider(this.frappy, floor, hitHandler);
@@ -89,7 +101,7 @@ export class Main extends Scene {
   };
   createOpenerScene() {
     
-    this.title = this.add.image(this.sys.game.config.width/2, 100, 'spritesheet', 'title');
+    this.title = this.add.image((this.sys.game.config.width/2) - 10, 100, 'spritesheet', 'title');
     this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 150, 'spritesheet', 'start-button');
     this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 150, 'spritesheet', 'score-button');
 
@@ -107,8 +119,8 @@ export class Main extends Scene {
   };
   createReadyScene() {
     
-    this.ready = this.add.image(this.sys.game.config.width/2, 100, 'spritesheet', 'ready');
-    this.tap = this.add.image(this.sys.game.config.width/2, 150, 'spritesheet', 'tap');
+    this.ready = this.add.image(this.sys.game.config.width/2, 70, 'spritesheet', 'ready');
+    this.tap = this.add.image((this.sys.game.config.width/2) + 10, 120, 'spritesheet', 'tap');
 
   };
   createGameOverScene() {
@@ -159,6 +171,8 @@ export class Main extends Scene {
 
     const firstPipeGroup = this.pipes[0];
     const lastPipeGroup = this.pipes[this.pipes.length - 1];
+    
+    this.point.x -= 1;
     
     this.pipes.forEach((pipeGroup) => {
       pipeGroup[0].x -= 1;
@@ -214,14 +228,14 @@ export class Main extends Scene {
         this.startButton.visible = true;
         this.scoreButton.visible = true;
         this.frappy.setGravityY(0);
-        this.frappy.x = 160;
+        this.frappy.x = 152;
         this.frappy.y = 100;
         this.reset();
       break;
       case 'ready':
         this.ready.visible = true;
         this.tap.visible = true;
-        this.frappy.y = this.sys.game.config.height / 2;
+        this.frappy.y = (this.sys.game.config.height / 2) - 20;
         this.frappy.x = 50;
       break;
       case 'gameover':
@@ -249,8 +263,11 @@ export class Main extends Scene {
       pipeX += this.PIPE_GAP;
     });
 
+    this.point.x = (this.pipes[0][0].x + this.pipes[0][0].width) + 15;
     this.dead = false;
     this.paused = true;
+    this.points = 0;
+    this.score.setTexture('spritesheet', `digit-${this.points}`);
     this.frappy.play('fly');
 
   };
@@ -261,4 +278,5 @@ export class Main extends Scene {
   dead = false;
   paused = true;
   scene = 'opener';
+  points = 0;
 };
