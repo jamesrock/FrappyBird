@@ -1,8 +1,9 @@
 import { Game } from 'phaser';
 import { Preloader } from './preloader';
-import { GameOverScene } from './scenes/GameOverScene';
-import { MainScene } from './scenes/MainScene';
-import { SplashScene } from './scenes/SplashScene';
+import { Opener } from './scenes/Opener';
+import { Splash } from './scenes/Splash';
+import { Main } from './scenes/Main';
+import { GameOver } from './scenes/GameOver';
 
 const size = 200;
 
@@ -25,8 +26,10 @@ const config = {
   },
   scene: [
     Preloader,
-    MainScene,
-    // GameOverScene
+    Opener,
+    Splash,
+    Main,
+    GameOver
   ]
 };
 

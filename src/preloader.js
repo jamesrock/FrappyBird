@@ -3,14 +3,11 @@ import { spritesheet } from './spritesheet';
 
 export class Preloader extends Scene {
   constructor() {
-    super({ key: 'Preloader' });
+    super('Preloader');
   };
   preload() {
       
-    // this.load.setPath('assets');
-    // this.load.image('spritesheet', 'spritesheet.png');
     this.load.atlas('spritesheet', 'spritesheet.png', spritesheet);
-
     this.load.setPath('audio');
     this.load.audio('die', 'die.mp3');
     this.load.audio('hit', 'hit.mp3');
@@ -20,8 +17,8 @@ export class Preloader extends Scene {
 
   };
   create() {
-    // Create bitmap font and load it in cache
-    // When all the assets are loaded go to the next scene
-    this.scene.start('MainScene');
+    
+    this.scene.start('Opener');
+
   };
 };
