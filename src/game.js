@@ -1,9 +1,6 @@
 import { Game } from 'phaser';
 import { Preloader } from './preloader';
-// import { Opener } from './scenes/Opener';
-// import { Splash } from './scenes/Splash';
 import { Main } from './scenes/Main';
-// import { GameOver } from './scenes/GameOver';
 
 const size = 200;
 
@@ -13,7 +10,11 @@ const config = {
   width: size,
   height: (size*(3/2)),
   backgroundColor: '0X7BC5CD',
-  pixelArt: true,
+  // pixelArt: true,
+  // roundPixels: false,
+  // antialias: false,
+  // antialiasGL: false,
+  // autoRound: false,
   scale: {
     zoom: 4
   },
@@ -26,10 +27,7 @@ const config = {
   },
   scene: [
     Preloader,
-    // Opener,
-    // Splash,
     Main,
-    // GameOver
   ]
 };
 
