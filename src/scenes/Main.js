@@ -236,7 +236,7 @@ export class Main extends Scene {
         this.startButton.visible = true;
         this.scoreButton.visible = true;
         this.frappy.setGravityY(0);
-        this.frappy.x = (this.title.x + this.title.width) + (this.frappy.width/2);
+        this.frappy.x = (this.title.x + this.title.width) + 12;
         this.frappy.y = 110;
         this.reset();
         this.hidePoints();
