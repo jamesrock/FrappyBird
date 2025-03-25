@@ -4,7 +4,7 @@ import { Main } from './scenes/Main';
 
 const zoom = 4;
 const size = 200;
-// const size = window.innerWidth / 2;
+const ratio = navigator.standalone ? (window.innerWidth / window.innerHeight) : (3/2);
 
 const config = {
   type: Phaser.AUTO,
@@ -14,7 +14,7 @@ const config = {
   scale: {
     zoom,
     width: size,
-    height: (size*(3/2)),
+    height: (size*ratio),
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
