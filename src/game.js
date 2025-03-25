@@ -11,7 +11,7 @@ const config = {
   backgroundColor: '0X7BC5CD',
   pixelArt: true,
   scale: {
-    // zoom,
+    zoom,
     width: size,
     height: (size*(3/2)),
     mode: Phaser.Scale.FIT,
