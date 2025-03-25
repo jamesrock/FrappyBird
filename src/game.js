@@ -2,16 +2,20 @@ import { Game } from 'phaser';
 import { Preloader } from './preloader';
 import { Main } from './scenes/Main';
 
+const zoom = 4;
 const size = 200;
 
 const config = {
   type: Phaser.AUTO,
   parent: 'phaser-container',
-  width: size,
-  height: (size*(3/2)),
   backgroundColor: '0X7BC5CD',
+  pixelArt: true,
   scale: {
-    zoom: 4
+    // zoom,
+    width: size,
+    height: (size*(3/2)),
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH
   },
   physics: {
     default: 'arcade',

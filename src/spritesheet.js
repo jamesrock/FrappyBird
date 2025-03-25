@@ -183,90 +183,90 @@ export const spritesheet = {
     {
       filename: 'digit-0',
       frame: {
-        x: 157,
+        x: 156,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-1',
       frame: {
-        x: 165,
+        x: 164,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-2',
       frame: {
-        x: 173,
+        x: 172,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-3',
       frame: {
-        x: 181,
+        x: 180,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-4',
       frame: {
-        x: 189,
+        x: 188,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-5',
       frame: {
-        x: 197,
+        x: 196,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-6',
       frame: {
-        x: 205,
+        x: 204,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-7',
       frame: {
-        x: 213,
+        x: 212,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-8',
       frame: {
-        x: 221,
+        x: 220,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },
     {
       filename: 'digit-9',
       frame: {
-        x: 229,
+        x: 228,
         y: 245,
-        w: 7,
+        w: 8,
         h: 10
       }
     },

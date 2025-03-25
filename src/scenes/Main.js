@@ -1,8 +1,11 @@
 import { Scene } from 'phaser';
-import { ROCK_MATH } from '../ROCK';
 
 const applySafeArea = (value) => {
   return value;
+};
+
+const getRandom = (min, max) => {
+  return (Math.floor(Math.random()*((max-min)+1))+min);
 };
 
 export class Main extends Scene {
@@ -12,7 +15,10 @@ export class Main extends Scene {
   create() {
 
     const background = this.add.image(0, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
-    this.add.image(background.width, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
+    const background2 = this.add.image(background.width, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
+
+    background.y = (this.sys.game.config.height - background.height);
+    background2.y = background.y;
 
     this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1 });
     this.anims.create({ key: 'number', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'digit-', end: 9, zeroPad: 0 }), repeat: 0 });
@@ -36,8 +42,8 @@ export class Main extends Scene {
 
     this.pipes = [[pipe1Top, pipe1Bottom], [pipe2Top, pipe2Bottom], [pipe3Top, pipe3Bottom]];
 
-    this.score = this.add.sprite(this.sys.game.config.width/2, 30, 'score');
-    this.score.setTexture('spritesheet', 'digit-0');
+    this.scoreTens = this.add.sprite(0, 30, 'scoreTens').setDisplayOrigin(0, 0);
+    this.scoreUnits = this.add.sprite(0, 30, 'scoreUnits').setDisplayOrigin(0, 0);
 
     const floor1 = this.physics.add.image(0, 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
     const floor2 = this.physics.add.image((floor1.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
@@ -61,9 +67,9 @@ export class Main extends Scene {
 
     const pointHandler = () => {
       this.points += 1;
-      this.score.setTexture('spritesheet', `digit-${this.points}`);
+      this.updatePoints();
       this.sound.play('point');
-      this.point.x = (this.pipes[1][0].x + this.pipes[1][0].width) + 15;
+      this.point.x = (this.pipes[1][0].x + this.pipes[1][0].width) + 17;
     };
 
     this.physics.add.collider(this.frappy, this.point, pointHandler);
@@ -95,7 +101,6 @@ export class Main extends Scene {
     this.createGameOverScene();
     this.createReadyScene();
     this.createOpenerScene();
-
     this.setScene('opener');
 
   };
@@ -200,7 +205,7 @@ export class Main extends Scene {
   };
   getRandomPipeY() {
 
-		return ROCK_MATH.random(applySafeArea(this.PIPE_MIN_Y), applySafeArea(this.PIPE_MAX_Y));
+		return getRandom(applySafeArea(this.PIPE_MIN_Y), applySafeArea(this.PIPE_MAX_Y));
 
 	};
   setScene(scene) {
@@ -222,6 +227,8 @@ export class Main extends Scene {
     this.startButton.visible = false;
     this.scoreButton.visible = false;
 
+    this.updatePoints();
+
     switch(this.scene) {
       case 'opener':
         this.title.visible = true;
@@ -231,6 +238,7 @@ export class Main extends Scene {
         this.frappy.x = 152;
         this.frappy.y = 100;
         this.reset();
+        this.hidePoints();
       break;
       case 'ready':
         this.ready.visible = true;
@@ -250,6 +258,38 @@ export class Main extends Scene {
       break;
     };
 
+    return this;
+
+  };
+  updatePoints() {
+
+    const tens = Math.floor(this.points / 10);
+    const units = this.points % 10;
+    
+    this.scoreTens.setTexture('spritesheet', `digit-${tens}`);
+    this.scoreUnits.setTexture('spritesheet', `digit-${units}`);
+
+    if(tens>0) {
+      this.scoreTens.visible = true;
+      this.scoreUnits.visible = true;
+      this.scoreTens.x = (this.sys.game.config.width/2) - (this.scoreTens.width);
+      this.scoreUnits.x = (this.scoreTens.x + this.scoreTens.width);
+    }
+    else {
+      this.scoreTens.visible = false;
+      this.scoreUnits.visible = true;
+      this.scoreUnits.x = (this.sys.game.config.width/2) - (this.scoreUnits.width / 2);
+    };
+
+    return this;
+
+  };
+  hidePoints() {
+    
+    this.scoreTens.visible = false;
+    this.scoreUnits.visible = false;
+    return this;
+
   };
   reset() {
 
@@ -263,12 +303,14 @@ export class Main extends Scene {
       pipeX += this.PIPE_GAP;
     });
 
-    this.point.x = (this.pipes[0][0].x + this.pipes[0][0].width) + 15;
+    this.point.x = (this.pipes[0][0].x + this.pipes[0][0].width) + 17;
     this.dead = false;
     this.paused = true;
     this.points = 0;
-    this.score.setTexture('spritesheet', `digit-${this.points}`);
+    this.updatePoints();
     this.frappy.play('fly');
+
+    return this;
 
   };
 	PIPE_MIN_Y = 25;
