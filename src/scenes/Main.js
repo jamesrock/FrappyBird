@@ -111,11 +111,13 @@ export class Main extends Scene {
 
   };
   createGameOverScene() {
+
+    const mover = 20;
     
-    this.gameOver = this.add.image(this.sys.game.config.width/2, 50, 'spritesheet', 'game-over');
-    this.scoreBoard = this.add.image(this.sys.game.config.width/2, 100, 'spritesheet', 'scoreboard');
-    this.okButton = this.add.image((this.sys.game.config.width/2) - 25, 150, 'spritesheet', 'ok-button');
-    this.shareButton = this.add.image((this.sys.game.config.width/2) + 25, 150, 'spritesheet', 'share-button');
+    this.gameOver = this.add.image(this.sys.game.config.width/2, (50 + mover), 'spritesheet', 'game-over');
+    this.scoreBoard = this.add.image(this.sys.game.config.width/2, (100 + mover), 'spritesheet', 'scoreboard');
+    this.okButton = this.add.image((this.sys.game.config.width/2) - 25, (170 + mover), 'spritesheet', 'ok-button');
+    this.shareButton = this.add.image((this.sys.game.config.width/2) + 25, (170 + mover), 'spritesheet', 'share-button');
 
     this.okButton.setInteractive();
     this.shareButton.setInteractive();
@@ -285,7 +287,7 @@ export class Main extends Scene {
       case 'gameover':
 
         scoreX = (this.sys.game.config.width/2) + 38;
-        scoreY = 88;
+        scoreY = 108;
 
       break;
     };
