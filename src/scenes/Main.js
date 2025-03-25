@@ -87,10 +87,10 @@ export class Main extends Scene {
   };
   createOpenerScene() {
     
-    this.title = this.add.image(0, 100, 'spritesheet', 'title').setDisplayOrigin(0, 0);
+    this.title = this.add.image(0, 70, 'spritesheet', 'title').setDisplayOrigin(0, 0);
     this.title.x = (this.sys.game.config.width/2) - (this.title.width/2) - 10;
-    this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 150, 'spritesheet', 'start-button');
-    this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 150, 'spritesheet', 'score-button');
+    this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 180, 'spritesheet', 'start-button');
+    this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 180, 'spritesheet', 'score-button');
 
     this.startButton.setInteractive();
 
@@ -116,8 +116,8 @@ export class Main extends Scene {
     
     this.gameOver = this.add.image(this.sys.game.config.width/2, (50 + mover), 'spritesheet', 'game-over');
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, (100 + mover), 'spritesheet', 'scoreboard');
-    this.okButton = this.add.image((this.sys.game.config.width/2) - 25, (170 + mover), 'spritesheet', 'ok-button');
-    this.shareButton = this.add.image((this.sys.game.config.width/2) + 25, (170 + mover), 'spritesheet', 'share-button');
+    this.okButton = this.add.image((this.sys.game.config.width/2) - 25, (160 + mover), 'spritesheet', 'ok-button');
+    this.shareButton = this.add.image((this.sys.game.config.width/2) + 25, (160 + mover), 'spritesheet', 'share-button');
 
     this.okButton.setInteractive();
     this.shareButton.setInteractive();
@@ -226,7 +226,7 @@ export class Main extends Scene {
         this.scoreButton.visible = true;
         this.frappy.setGravityY(0);
         this.frappy.x = (this.title.x + this.title.width) + 12;
-        this.frappy.y = 110;
+        this.frappy.y = (this.title.y + 10);
         this.reset();
       break;
       case 'ready':
