@@ -2,7 +2,7 @@ import { Game } from 'phaser';
 import { Preloader } from './preloader';
 import { Main } from './scenes/Main';
 
-let size = 320;
+let size = 300;
 const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3/2);
 console.log('radio', ratio);
 console.log('size', size);
