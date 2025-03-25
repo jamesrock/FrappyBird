@@ -254,7 +254,7 @@ export class Main extends Scene {
 
     const tens = Math.floor(this.points / 10);
     const units = this.points % 10;
-    let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width));
+    let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width/2));
     let scoreY = 30;
     
     this.scoreTens.setTexture('spritesheet', `digit-${tens}`);
@@ -293,7 +293,7 @@ export class Main extends Scene {
     };
 
     if(tens>0) {
-      this.scoreTens.x = scoreX;
+      this.scoreTens.x = (scoreX - this.scoreTens.width);
       this.scoreTens.y = scoreY;
       this.scoreUnits.x = (this.scoreTens.x + this.scoreTens.width);
       this.scoreUnits.y = this.scoreTens.y;
