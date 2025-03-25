@@ -4,8 +4,8 @@ import { Main } from './scenes/Main';
 
 let size = 300;
 const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3/2);
-console.log('radio', ratio);
-console.log('size', size);
+// console.log('radio', ratio);
+// console.log('size', size);
 
 const config = {
   type: Phaser.AUTO,
