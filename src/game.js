@@ -14,11 +14,11 @@ const getZoom = () => {
 };
 
 const zoom = 1;
-console.log('zoom', zoom);
+// console.log('zoom', zoom);
 const max = 300;
 let size = window.innerHeight > max ? max : window.innerHeight;
-// size = (size * window.devicePixelRatio);
-const ratio = navigator.standalone ? Math.floor(window.innerHeight / window.innerWidth) : (3/2);
+const ratio = navigator.standalone ? (window.innerHeight / window.innerWidth) : (3/2);
+console.log('radio', ratio);
 
 const config = {
   type: Phaser.AUTO,
@@ -28,7 +28,7 @@ const config = {
   width: (size/ratio),
   height: size,
   scale: {
-    zoom,
+    // zoom,
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
