@@ -4,6 +4,7 @@ import { Main } from './scenes/Main';
 
 const zoom = 4;
 const size = 200;
+// const size = window.innerWidth / 2;
 
 const config = {
   type: Phaser.AUTO,
