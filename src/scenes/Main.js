@@ -29,7 +29,7 @@ export class Main extends Scene {
 
     this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     this.point.displayHeight = this.sys.game.config.height;
-    this.point.alpha = 0.25;
+    this.point.alpha = 0;
 
     const pipe1Top = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     const pipe1Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0);
