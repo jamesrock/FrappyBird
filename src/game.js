@@ -13,10 +13,11 @@ const getZoom = () => {
   return out;
 };
 
-const zoom = 2;
+const zoom = 1;
 console.log('zoom', zoom);
 const max = 300;
-const size = window.innerHeight > max ? max : window.innerHeight;
+let size = window.innerHeight > max ? max : window.innerHeight;
+// size = (size * window.devicePixelRatio);
 const ratio = navigator.standalone ? Math.floor(window.innerHeight / window.innerWidth) : (3/2);
 
 const config = {
@@ -28,7 +29,7 @@ const config = {
   height: size,
   scale: {
     zoom,
-    // mode: Phaser.Scale.FIT,
+    mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
   physics: {
