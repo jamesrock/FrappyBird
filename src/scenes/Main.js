@@ -97,20 +97,26 @@ export class Main extends Scene {
   };
   createOpenerScene() {
     
-    this.title = this.add.image(0, 70, 'spritesheet', 'title').setDisplayOrigin(0, 0);
+    this.title = this.add.image(0, 60, 'spritesheet', 'title').setDisplayOrigin(0, 0);
     this.title.x = (this.sys.game.config.width/2) - (this.title.width/2) - 10;
     this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 180, 'spritesheet', 'start-button');
     this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 180, 'spritesheet', 'score-button');
 
     this.startButton.setInteractive();
+    this.scoreButton.setInteractive();
 
     this.startButton.on('pointerdown', () => {
       this.startButton.y += 1;
-    });
-
-    this.startButton.on('pointerup', () => {
+    }).on('pointerup', () => {
       this.startButton.y -= 1;
       this.setScene('ready');
+    });
+
+    this.scoreButton.on('pointerdown', () => {
+      this.scoreButton.y += 1;
+    }).on('pointerup', () => {
+      this.scoreButton.y -= 1;
+      this.setScene('score');
     });
 
   };
@@ -269,6 +275,15 @@ export class Main extends Scene {
           this.medal.visible = true;
         };
       break;
+      case 'score':
+        this.title.visible = true;
+        this.scoreBoard.visible = true;
+        this.okButton.visible = true;
+        this.shareButton.visible = true;
+        if(this.best>=10) {
+          this.medal.visible = true;
+        };
+      break;
       case 'play':
         this.paused = false;
         this.frappy.setGravityY(300);
@@ -287,6 +302,7 @@ export class Main extends Scene {
     let bestX = ((this.sys.game.config.width/2) - (this.bestTens.width/2));
     let bestY = 20;
     let medalFrame = 0;
+    let medalTarget = this.points;
     
     this.scoreTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
     this.scoreUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
@@ -307,6 +323,7 @@ export class Main extends Scene {
       case 'ready':
       case 'play':
       case 'gameover':
+      case 'score':
         
         if(scoreValues[TENS]>0) {
           this.scoreTens.visible = true;
@@ -322,6 +339,7 @@ export class Main extends Scene {
 
     switch(this.scene) {
       case 'gameover':
+      case 'score':
         
         scoreX = (this.sys.game.config.width/2) + 38;
         scoreX -= scoreValues[TENS]>0?4:0;
@@ -340,6 +358,12 @@ export class Main extends Scene {
           this.bestUnits.visible = true;
         };
 
+      break;
+    };
+
+    switch(this.scene) {
+      case 'score':
+        medalTarget = this.best;
       break;
     };
 
@@ -365,13 +389,13 @@ export class Main extends Scene {
       this.bestUnits.y = bestY;
     };
 
-    if(this.points>=40) {
+    if(medalTarget>=40) {
       medalFrame = 3;
     }
-    else if(this.points>=30) {
+    else if(medalTarget>=30) {
       medalFrame = 2;
     }
-    else if(this.points>=20) {
+    else if(medalTarget>=20) {
       medalFrame = 1;
     };
 
