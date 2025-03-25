@@ -13,7 +13,7 @@ const getZoom = () => {
   return out;
 };
 
-const zoom = 3;
+const zoom = 2;
 console.log('zoom', zoom);
 const max = 300;
 const size = window.innerHeight > max ? max : window.innerHeight;
