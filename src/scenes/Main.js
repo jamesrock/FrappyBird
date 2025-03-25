@@ -107,7 +107,7 @@ export class Main extends Scene {
   createOpenerScene() {
     
     this.title = this.add.image(0, 100, 'spritesheet', 'title').setDisplayOrigin(0, 0);
-    this.title.x = (this.sys.game.config.width/2) - (this.title.width/2);
+    this.title.x = (this.sys.game.config.width/2) - (this.title.width/2) - 10;
     this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 150, 'spritesheet', 'start-button');
     this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 150, 'spritesheet', 'score-button');
 
