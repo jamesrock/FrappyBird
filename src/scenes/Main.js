@@ -244,7 +244,7 @@ export class Main extends Scene {
       case 'ready':
         this.ready.visible = true;
         this.tap.visible = true;
-        this.frappy.x = (this.sys.game.config.width / 2) - 50;
+        this.frappy.x = (this.sys.game.config.width / 2) - 40;
         this.frappy.y = (this.sys.game.config.height / 2) - 20;
       break;
       case 'gameover':
