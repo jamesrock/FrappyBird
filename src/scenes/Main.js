@@ -16,10 +16,8 @@ export class Main extends Scene {
   constructor() {
     
     super('Main');
-
     this.storage = new Storage('me.jamesrock.frappybird');
     this.best = this.storage.get('best') || 0;
-    console.log(this.best);
 
   };
   create() {
