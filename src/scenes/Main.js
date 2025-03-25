@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { Storage } from '../Storage';
 
 const applySafeArea = (value) => {
   return value;
@@ -8,9 +9,18 @@ const getRandom = (min, max) => {
   return (Math.floor(Math.random()*((max-min)+1))+min);
 };
 
+const TENS = 0;
+const UNITS = 1;
+
 export class Main extends Scene {
   constructor() {
+    
     super('Main');
+
+    this.storage = new Storage('me.jamesrock.frappybird');
+    this.best = this.storage.get('best') || 0;
+    console.log(this.best);
+
   };
   create() {
 
@@ -138,8 +148,15 @@ export class Main extends Scene {
   };
   createScores() {
     
-    this.scoreTens = this.add.sprite(0, 30, 'scoreTens').setDisplayOrigin(0, 0);
-    this.scoreUnits = this.add.sprite(0, 30, 'scoreUnits').setDisplayOrigin(0, 0);
+    this.scoreTens = this.add.sprite(0, 0, 'scoreTens').setDisplayOrigin(0, 0);
+    this.scoreUnits = this.add.sprite(0, 0, 'scoreUnits').setDisplayOrigin(0, 0);
+
+    this.bestTens = this.add.sprite(0, 0, 'bestTens').setDisplayOrigin(0, 0);
+    this.bestUnits = this.add.sprite(0, 0, 'bestUnits').setDisplayOrigin(0, 0);
+    
+    this.newBest = this.physics.add.image(0, 0, 'spritesheet', 'new-best').setDisplayOrigin(0, 0);
+    this.newBest.x = ((this.sys.game.config.width/2) + 10);
+    this.newBest.y = 131;
 
   };
   update() {
@@ -209,6 +226,7 @@ export class Main extends Scene {
     this.scoreBoard.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
+    this.newBest.visible = false;
     // ready
     this.ready.visible = false;
     this.tap.visible = false;
@@ -240,6 +258,9 @@ export class Main extends Scene {
         this.scoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
+        if(this.isNewBest) {
+          this.newBest.visible = true;
+        };
       break;
       case 'play':
         this.paused = false;
@@ -252,13 +273,20 @@ export class Main extends Scene {
   };
   updatePoints() {
 
-    const tens = Math.floor(this.points / 10);
-    const units = this.points % 10;
+    const scoreValues = [Math.floor(this.points / 10), this.points % 10];
+    const bestValues = [Math.floor(this.best / 10), this.best % 10];
     let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width/2));
     let scoreY = 30;
+    let bestY = 21;
     
-    this.scoreTens.setTexture('spritesheet', `digit-${tens}`);
-    this.scoreUnits.setTexture('spritesheet', `digit-${units}`);
+    this.scoreTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
+    this.scoreUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
+
+    this.bestTens.setTexture('spritesheet', `digit-${bestValues[TENS]}`);
+    this.bestUnits.setTexture('spritesheet', `digit-${bestValues[UNITS]}`);
+
+    this.bestTens.visible = false;
+    this.bestUnits.visible = false;
 
     switch(this.scene) {
       case 'opener':
@@ -271,7 +299,7 @@ export class Main extends Scene {
       case 'play':
       case 'gameover':
         
-        if(tens>0) {
+        if(scoreValues[TENS]>0) {
           this.scoreTens.visible = true;
           this.scoreUnits.visible = true;
         }
@@ -285,15 +313,24 @@ export class Main extends Scene {
 
     switch(this.scene) {
       case 'gameover':
-
-        scoreX = (this.sys.game.config.width/2) + 38;
+        
+        scoreX = (this.sys.game.config.width/2) + (scoreValues[TENS]>0?34:38);
         scoreY = 108;
+
+        if(bestValues[TENS]>0) {
+          this.bestTens.visible = true;
+          this.bestUnits.visible = true;
+        }
+        else {
+          this.bestTens.visible = false;
+          this.bestUnits.visible = true;
+        };
 
       break;
     };
 
-    if(tens>0) {
-      this.scoreTens.x = (scoreX - this.scoreTens.width);
+    if(scoreValues[TENS]>0) {
+      this.scoreTens.x = (scoreX - (this.scoreTens.width/2));
       this.scoreTens.y = scoreY;
       this.scoreUnits.x = (this.scoreTens.x + this.scoreTens.width);
       this.scoreUnits.y = this.scoreTens.y;
@@ -301,6 +338,17 @@ export class Main extends Scene {
     else {
       this.scoreUnits.x = scoreX;
       this.scoreUnits.y = scoreY;
+    };
+
+    if(bestValues[TENS]>0) {
+      this.bestTens.x = (scoreX - (this.bestTens.width/2));
+      this.bestTens.y = (scoreY + bestY);
+      this.bestUnits.x = (this.bestTens.x + this.bestTens.width);
+      this.bestUnits.y = this.bestTens.y;
+    }
+    else {
+      this.bestUnits.x = scoreX;
+      this.bestUnits.y = (scoreY + bestY);
     };
 
     return this;
@@ -322,6 +370,7 @@ export class Main extends Scene {
     this.dead = false;
     this.paused = true;
     this.points = 0;
+    this.isNewBest = false;
     this.updatePoints();
     this.frappy.play('fly');
 
@@ -344,6 +393,11 @@ export class Main extends Scene {
     this.sound.play('hit');
     this.frappy.stop();
     this.dead = true;
+    if(this.points > this.best) {
+      this.best = this.points;
+      this.isNewBest = true;
+      this.storage.set('best', this.best);
+    };
     this.setScene('gameover');
 
   };
@@ -351,8 +405,10 @@ export class Main extends Scene {
 	PIPE_MAX_Y = -100;
   PIPE_SPACE = 50;
   PIPE_GAP = 100;
+  isNewBest = false;
   dead = false;
   paused = true;
   scene = 'opener';
   points = 0;
+  best = 0;
 };
