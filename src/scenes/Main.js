@@ -92,6 +92,11 @@ export class Main extends Scene {
     this.createScores();
     this.setScene('opener');
 
+    this.flash = this.add.graphics();
+    this.flash.fillStyle(0xffffff, 1);
+    this.flash.fillRect(0, 0, this.sys.game.config.width, this.sys.game.config.height);
+    this.flash.alpha = 0;
+
   };
   createOpenerScene() {
     
@@ -141,9 +146,7 @@ export class Main extends Scene {
 
     this.okButton.on('pointerdown', () => {
       this.okButton.y += 1;
-    });
-
-    this.okButton.on('pointerup', () => {
+    }).on('pointerup', () => {
       this.okButton.y -= 1;
       this.setScene('opener');
     });
@@ -224,7 +227,7 @@ export class Main extends Scene {
 	};
   setScene(scene) {
 
-    // console.log(`setScene(${scene})`);
+    console.log(`setScene(${scene})`);
 
     this.scene = scene;
 
@@ -247,13 +250,12 @@ export class Main extends Scene {
 
     switch(this.scene) {
       case 'opener':
+        this.reset();
         this.title.visible = true;
         this.startButton.visible = true;
         this.scoreButton.visible = true;
-        this.frappy.setGravityY(0);
         this.frappy.x = (this.title.x + this.title.width) + 12;
         this.frappy.y = (this.title.y + 10);
-        this.reset();
       break;
       case 'ready':
         this.ready.visible = true;
@@ -420,7 +422,7 @@ export class Main extends Scene {
     this.points = 0;
     this.isNewBest = false;
     this.updatePoints();
-    this.frappy.play('fly');
+    this.frappy.setGravityY(0).setVelocityY(0).play('fly');
 
     return this;
 
@@ -438,6 +440,7 @@ export class Main extends Scene {
     if(this.dead) {
       return;
     };
+    this.playFlashTween();
     this.sound.play('hit');
     this.frappy.stop();
     this.dead = true;
@@ -447,6 +450,20 @@ export class Main extends Scene {
       this.storage.set('best', this.best);
     };
     this.setScene('gameover');
+
+  };
+  playFlashTween() {
+
+    this.flash.alpha = 1;
+    
+    this.tweens.add({
+      targets: this.flash,
+      alpha: { start: 1, to: 0 },
+      ease: 'Power0',
+      duration: 250,
+      repeat: 0,
+      yoyo: false
+    });
 
   };
 	PIPE_MIN_Y = 25;
