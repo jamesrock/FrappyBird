@@ -4,7 +4,7 @@ import { Main } from './scenes/Main';
 
 const zoom = 4;
 const size = 200;
-const ratio = navigator.standalone ? (window.innerWidth / window.innerHeight) : (3/2);
+const ratio = navigator.standalone ? (window.innerHeight / window.innerWidth) : (3/2);
 
 const config = {
   type: Phaser.AUTO,
