@@ -128,6 +128,9 @@ export class Main extends Scene {
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, (100 + mover), 'spritesheet', 'scoreboard');
     this.okButton = this.add.image((this.sys.game.config.width/2) - 25, (160 + mover), 'spritesheet', 'ok-button');
     this.shareButton = this.add.image((this.sys.game.config.width/2) + 25, (160 + mover), 'spritesheet', 'share-button');
+    this.medal = this.add.sprite(0, 0, 'medal');
+    this.medal.x = (this.sys.game.config.width/2) - 32;
+    this.medal.y = 123;
 
     this.okButton.setInteractive();
     this.shareButton.setInteractive();
@@ -227,6 +230,7 @@ export class Main extends Scene {
     this.okButton.visible = false;
     this.shareButton.visible = false;
     this.newBest.visible = false;
+    this.medal.visible = false;
     // ready
     this.ready.visible = false;
     this.tap.visible = false;
@@ -261,6 +265,9 @@ export class Main extends Scene {
         if(this.isNewBest) {
           this.newBest.visible = true;
         };
+        if(this.points>=10) {
+          this.medal.visible = true;
+        };
       break;
       case 'play':
         this.paused = false;
@@ -277,7 +284,9 @@ export class Main extends Scene {
     const bestValues = [Math.floor(this.best / 10), this.best % 10];
     let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width/2));
     let scoreY = 30;
-    let bestY = 21;
+    let bestX = ((this.sys.game.config.width/2) - (this.bestTens.width/2));
+    let bestY = 20;
+    let medalFrame = 0;
     
     this.scoreTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
     this.scoreUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
@@ -314,8 +323,13 @@ export class Main extends Scene {
     switch(this.scene) {
       case 'gameover':
         
-        scoreX = (this.sys.game.config.width/2) + (scoreValues[TENS]>0?34:38);
+        scoreX = (this.sys.game.config.width/2) + 38;
+        scoreX -= scoreValues[TENS]>0?4:0;
         scoreY = 108;
+
+        bestX = ((this.sys.game.config.width/2) + 38);
+        bestX -= bestValues[TENS]>0?4:0;
+        bestY = scoreY + 21;
 
         if(bestValues[TENS]>0) {
           this.bestTens.visible = true;
@@ -341,15 +355,27 @@ export class Main extends Scene {
     };
 
     if(bestValues[TENS]>0) {
-      this.bestTens.x = (scoreX - (this.bestTens.width/2));
-      this.bestTens.y = (scoreY + bestY);
+      this.bestTens.x = (bestX - (this.bestTens.width/2));
+      this.bestTens.y = bestY;
       this.bestUnits.x = (this.bestTens.x + this.bestTens.width);
       this.bestUnits.y = this.bestTens.y;
     }
     else {
-      this.bestUnits.x = scoreX;
-      this.bestUnits.y = (scoreY + bestY);
+      this.bestUnits.x = bestX;
+      this.bestUnits.y = bestY;
     };
+
+    if(this.points>=40) {
+      medalFrame = 3;
+    }
+    else if(this.points>=30) {
+      medalFrame = 2;
+    }
+    else if(this.points>=20) {
+      medalFrame = 1;
+    };
+
+    this.medal.setTexture('spritesheet', `medal-${medalFrame}`);
 
     return this;
 
