@@ -106,7 +106,8 @@ export class Main extends Scene {
   };
   createOpenerScene() {
     
-    this.title = this.add.image((this.sys.game.config.width/2) - 10, 100, 'spritesheet', 'title');
+    this.title = this.add.image(0, 100, 'spritesheet', 'title').setDisplayOrigin(0, 0);
+    this.title.x = (this.sys.game.config.width/2) - (this.title.width/2);
     this.startButton = this.add.image((this.sys.game.config.width/2) - 25, 150, 'spritesheet', 'start-button');
     this.scoreButton = this.add.image((this.sys.game.config.width/2) + 25, 150, 'spritesheet', 'score-button');
 
@@ -235,16 +236,16 @@ export class Main extends Scene {
         this.startButton.visible = true;
         this.scoreButton.visible = true;
         this.frappy.setGravityY(0);
-        this.frappy.x = 152;
-        this.frappy.y = 100;
+        this.frappy.x = (this.title.x + this.title.width) + (this.frappy.width/2);
+        this.frappy.y = 110;
         this.reset();
         this.hidePoints();
       break;
       case 'ready':
         this.ready.visible = true;
         this.tap.visible = true;
+        this.frappy.x = (this.sys.game.config.width / 2) - 50;
         this.frappy.y = (this.sys.game.config.height / 2) - 20;
-        this.frappy.x = 50;
       break;
       case 'gameover':
         this.gameOver.visible = true;
