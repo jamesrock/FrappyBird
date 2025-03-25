@@ -42,9 +42,6 @@ export class Main extends Scene {
 
     this.pipes = [[pipe1Top, pipe1Bottom], [pipe2Top, pipe2Bottom], [pipe3Top, pipe3Bottom]];
 
-    this.scoreTens = this.add.sprite(0, 30, 'scoreTens').setDisplayOrigin(0, 0);
-    this.scoreUnits = this.add.sprite(0, 30, 'scoreUnits').setDisplayOrigin(0, 0);
-
     const floor1 = this.physics.add.image(0, 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
     const floor2 = this.physics.add.image((floor1.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
     const floor3 = this.physics.add.image((floor2.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
@@ -55,33 +52,16 @@ export class Main extends Scene {
     floor2.y = floor1.y;
     floor3.y = floor2.y;
 
-    const hitHandler = () => {
-      if(this.dead) {
-        return;
-      };
-      this.sound.play('hit');
-      this.frappy.stop();
-      this.dead = true;
-      this.setScene('gameover');
-    };
-
-    const pointHandler = () => {
-      this.points += 1;
-      this.updatePoints();
-      this.sound.play('point');
-      this.point.x = (this.pipes[1][0].x + this.pipes[1][0].width) + 17;
-    };
-
-    this.physics.add.collider(this.frappy, this.point, pointHandler);
+    this.physics.add.collider(this.frappy, this.point, this.pointHandler);
 
     this.floors.forEach((floor) => {
-      this.physics.add.collider(this.frappy, floor, hitHandler);
+      this.physics.add.collider(this.frappy, floor, this.hitHandler);
       floor.setImmovable();
     });
 
     this.pipes.forEach((pipeGroup) => {
-      this.physics.add.collider(this.frappy, pipeGroup[0], hitHandler);
-      this.physics.add.collider(this.frappy, pipeGroup[1], hitHandler);
+      this.physics.add.collider(this.frappy, pipeGroup[0], this.hitHandler);
+      this.physics.add.collider(this.frappy, pipeGroup[1], this.hitHandler);
       pipeGroup[0].setImmovable();
       pipeGroup[1].setImmovable();
     });
@@ -101,6 +81,7 @@ export class Main extends Scene {
     this.createGameOverScene();
     this.createReadyScene();
     this.createOpenerScene();
+    this.createScores();
     this.setScene('opener');
 
   };
@@ -151,6 +132,12 @@ export class Main extends Scene {
     this.shareButton.on('pointerdown', () => {
       this.shareButton.y += 1;
     });
+
+  };
+  createScores() {
+    
+    this.scoreTens = this.add.sprite(0, 30, 'scoreTens').setDisplayOrigin(0, 0);
+    this.scoreUnits = this.add.sprite(0, 30, 'scoreUnits').setDisplayOrigin(0, 0);
 
   };
   update() {
@@ -239,7 +226,6 @@ export class Main extends Scene {
         this.frappy.x = (this.title.x + this.title.width) + 12;
         this.frappy.y = 110;
         this.reset();
-        this.hidePoints();
       break;
       case 'ready':
         this.ready.visible = true;
@@ -266,29 +252,55 @@ export class Main extends Scene {
 
     const tens = Math.floor(this.points / 10);
     const units = this.points % 10;
+    let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width));
+    let scoreY = 30;
     
     this.scoreTens.setTexture('spritesheet', `digit-${tens}`);
     this.scoreUnits.setTexture('spritesheet', `digit-${units}`);
 
-    if(tens>0) {
-      this.scoreTens.visible = true;
-      this.scoreUnits.visible = true;
-      this.scoreTens.x = (this.sys.game.config.width/2) - (this.scoreTens.width);
-      this.scoreUnits.x = (this.scoreTens.x + this.scoreTens.width);
-    }
-    else {
-      this.scoreTens.visible = false;
-      this.scoreUnits.visible = true;
-      this.scoreUnits.x = (this.sys.game.config.width/2) - (this.scoreUnits.width / 2);
+    switch(this.scene) {
+      case 'opener':
+        
+        this.scoreTens.visible = false;
+        this.scoreUnits.visible = false;
+
+      break;
+      case 'ready':
+      case 'play':
+      case 'gameover':
+        
+        if(tens>0) {
+          this.scoreTens.visible = true;
+          this.scoreUnits.visible = true;
+        }
+        else {
+          this.scoreTens.visible = false;
+          this.scoreUnits.visible = true;
+        };
+
+      break;
     };
 
-    return this;
+    switch(this.scene) {
+      case 'gameover':
 
-  };
-  hidePoints() {
-    
-    this.scoreTens.visible = false;
-    this.scoreUnits.visible = false;
+        scoreX = (this.sys.game.config.width/2) + 38;
+        scoreY = 88;
+
+      break;
+    };
+
+    if(tens>0) {
+      this.scoreTens.x = scoreX;
+      this.scoreTens.y = scoreY;
+      this.scoreUnits.x = (this.scoreTens.x + this.scoreTens.width);
+      this.scoreUnits.y = this.scoreTens.y;
+    }
+    else {
+      this.scoreUnits.x = scoreX;
+      this.scoreUnits.y = scoreY;
+    };
+
     return this;
 
   };
@@ -312,6 +324,25 @@ export class Main extends Scene {
     this.frappy.play('fly');
 
     return this;
+
+  };
+  pointHandler = () => {
+    
+    this.points += 1;
+    this.updatePoints();
+    this.sound.play('point');
+    this.point.x = (this.pipes[1][0].x + this.pipes[1][0].width) + 17;
+
+  };
+  hitHandler = () => {
+    
+    if(this.dead) {
+      return;
+    };
+    this.sound.play('hit');
+    this.frappy.stop();
+    this.dead = true;
+    this.setScene('gameover');
 
   };
 	PIPE_MIN_Y = 25;
