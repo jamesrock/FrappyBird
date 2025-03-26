@@ -1,6 +1,12 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
 
+const SCALE = 10;
+
+const scale = (a) => {
+  return a*SCALE;
+};
+
 const applySafeArea = (value) => {
   return value;
 };
@@ -22,10 +28,10 @@ export class Main extends Scene {
   };
   create() {
 
-    const background = this.add.image(0, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
-    const background2 = this.add.image(background.width, 0, 'spritesheet', 'background').setDisplayOrigin(0, 0);
+    const background = this.add.image(0, 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
+    const background2 = this.add.image(scale(background.width), 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
 
-    background.y = (this.sys.game.config.height - background.height);
+    background.y = (this.sys.game.config.height - scale(background.height));
     background2.y = background.y;
 
     this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1, yoyo: true });
@@ -47,13 +53,15 @@ export class Main extends Scene {
 
     this.pipes = [[pipe1Top, pipe1Bottom], [pipe2Top, pipe2Bottom], [pipe3Top, pipe3Bottom]];
 
-    const floor1 = this.physics.add.image(0, 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
-    const floor2 = this.physics.add.image((floor1.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
-    const floor3 = this.physics.add.image((floor2.x + floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0);
+    const floor1 = this.physics.add.image(0, 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0).setScale(SCALE);
+    const floor2 = this.physics.add.image(floor1.x + scale(floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0).setScale(SCALE);
+    const floor3 = this.physics.add.image(floor2.x + scale(floor1.width), 0, 'spritesheet', 'floor').setDisplayOrigin(0, 0).setScale(SCALE);
 
     this.floors = [floor1, floor2, floor3];
 
-    floor1.y = (this.sys.game.config.height - floor1.height);
+    console.log(this.sys.game.config.height);
+
+    floor1.y = (this.sys.game.config.height - scale(floor1.height));
     floor2.y = floor1.y;
     floor3.y = floor2.y;
 
@@ -61,14 +69,18 @@ export class Main extends Scene {
     this.frappy.setSize(17, 12).setOffset(0, 0).setCircle(6, 4, 0);
     this.physics.add.collider(this.frappy, this.point, this.pointHandler);
 
+    this.frappy.setScale(SCALE);
+    // this.frappy.setAngle(-11);
+
     this.floors.forEach((floor) => {
       this.physics.add.collider(this.frappy, floor, this.hitHandler);
       floor.setImmovable();
+      // floor.setScale(SCALE);
     });
 
     this.pipes.flatMap((group) => group).forEach((pipe) => {
       this.physics.add.collider(this.frappy, pipe, this.hitHandler, () => (!this.dead));
-      pipe.setImmovable();
+      pipe.setImmovable().setScale(SCALE);
     });
 
     this.input.on('pointerdown', () => {
@@ -176,11 +188,11 @@ export class Main extends Scene {
     const lastFloor = this.floors[this.floors.length - 1];
 
     this.floors.forEach((floor) => {
-      floor.x -= 1;
+      floor.x -= 4;
     });
 
-    if((firstFloor.x + firstFloor.width) < 0) {
-      firstFloor.x = (lastFloor.x + lastFloor.width);
+    if((firstFloor.x + scale(firstFloor.width)) < 0) {
+      firstFloor.x = lastFloor.x + scale(lastFloor.width);
       this.floors.push(this.floors.shift());
     };
 

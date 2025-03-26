@@ -2,7 +2,8 @@ import { Game } from 'phaser';
 import { Preloader } from './preloader';
 import { Main } from './scenes/Main';
 
-let size = 300;
+// let size = 300;
+let size = (window.innerHeight * devicePixelRatio);
 const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3/2);
 // console.log('radio', ratio);
 // console.log('size', size);
@@ -21,7 +22,7 @@ const config = {
     default: 'arcade',
     arcade: {
       gravity: { y: 0 },
-      // debug: true
+      debug: true
     }
   },
   scene: [
