@@ -69,10 +69,8 @@ export class Main extends Scene {
     floor3.y = floor2.y;
 
     this.frappy = this.physics.add.sprite(0, 0, 'frappy');
-    this.frappy.setSize(17, 12).setOffset(0, 0).setCircle(6, 4, 0);
+    this.frappy.setScale(SCALE).setCircle(6, 3, 0);
     this.physics.add.collider(this.frappy, this.point, this.pointHandler);
-
-    this.frappy.setScale(SCALE);
 
     this.floors.forEach((floor) => {
       this.physics.add.collider(this.frappy, floor, this.hitHandler);
