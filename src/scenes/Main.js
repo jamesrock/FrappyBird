@@ -446,7 +446,7 @@ export class Main extends Scene {
     this.playFlashTween();
     this.sound.play('hit');
     this.frappy.stop();
-    this.frappy.x -= 1;
+    // this.frappy.x -= 1;
     this.dead = true;
     if(this.points > this.best) {
       this.best = this.points;
