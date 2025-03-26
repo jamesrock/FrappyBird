@@ -33,7 +33,7 @@ export class Main extends Scene {
     this.anims.create({ key: 'medal', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'medal-', end: 3, zeroPad: 0 }), repeat: 0 });
     
     this.frappy = this.physics.add.sprite(0, 0, 'frappy');
-    this.frappy.setSize(17, 12).setOffset(0, 0);
+    this.frappy.setSize(17, 12).setOffset(0, 0).setCircle(6, 3, 0);
 
     this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     this.point.displayHeight = this.sys.game.config.height;
