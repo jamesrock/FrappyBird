@@ -1,7 +1,7 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
 
-const SCALE = 10;
+const SCALE = 9;
 
 const scale = (a) => {
   return a*SCALE;
@@ -73,7 +73,6 @@ export class Main extends Scene {
     this.physics.add.collider(this.frappy, this.point, this.pointHandler);
 
     this.frappy.setScale(SCALE);
-    // this.frappy.setAngle(-50);
 
     this.floors.forEach((floor) => {
       this.physics.add.collider(this.frappy, floor, this.hitHandler);
