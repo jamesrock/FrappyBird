@@ -1,4 +1,4 @@
-import { Scene } from 'phaser';
+import { Scene, Geom } from 'phaser';
 import { Storage } from '../Storage';
 
 const applySafeArea = (value) => {
@@ -28,7 +28,7 @@ export class Main extends Scene {
     background.y = (this.sys.game.config.height - background.height);
     background2.y = background.y;
 
-    this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1 });
+    this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1, yoyo: true });
     this.anims.create({ key: 'number', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'digit-', end: 9, zeroPad: 0 }), repeat: 0 });
     this.anims.create({ key: 'medal', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'medal-', end: 3, zeroPad: 0 }), repeat: 0 });
     
@@ -164,7 +164,7 @@ export class Main extends Scene {
     this.bestTens = this.add.sprite(0, 0, 'bestTens').setDisplayOrigin(0, 0);
     this.bestUnits = this.add.sprite(0, 0, 'bestUnits').setDisplayOrigin(0, 0);
     
-    this.newBest = this.physics.add.image(0, 0, 'spritesheet', 'new-best').setDisplayOrigin(0, 0);
+    this.newBest = this.add.image(0, 0, 'spritesheet', 'new-best').setDisplayOrigin(0, 0);
     this.newBest.x = ((this.sys.game.config.width/2) + 10);
     this.newBest.y = 131;
 
@@ -209,6 +209,9 @@ export class Main extends Scene {
       this.pipes.push(this.pipes.shift());
     };
 
+    // this.frappy.angle = this.frappy;
+    // console.log(this.frappy.body.velocity.y);
+
   };
   jump() {
 
@@ -227,7 +230,7 @@ export class Main extends Scene {
 	};
   setScene(scene) {
 
-    console.log(`setScene(${scene})`);
+    // console.log(`setScene(${scene})`);
 
     this.scene = scene;
 
@@ -443,6 +446,7 @@ export class Main extends Scene {
     this.playFlashTween();
     this.sound.play('hit');
     this.frappy.stop();
+    this.frappy.x -= 1;
     this.dead = true;
     if(this.points > this.best) {
       this.best = this.points;

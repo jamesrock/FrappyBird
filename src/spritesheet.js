@@ -296,7 +296,7 @@ export const spritesheet = {
         w: 17,
         h: 12
       }
-    }
+    },
   ],
   meta: {
     version: '1.0',

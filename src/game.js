@@ -9,14 +9,13 @@ const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3
 
 const config = {
   type: Phaser.AUTO,
-  parent: 'phaser-container',
+  parent: 'app',
   backgroundColor: '0X7BC5CD',
   pixelArt: true,
   width: (size/ratio),
   height: size,
   scale: {
-    mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH
+    mode: Phaser.Scale.FIT
   },
   physics: {
     default: 'arcade',
