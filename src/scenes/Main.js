@@ -134,7 +134,7 @@ export class Main extends Scene {
   };
   createReadyScene() {
     
-    this.ready = this.add.image(this.sys.game.config.width/2, scale(70), 'spritesheet', 'ready').setScale(SCALE);
+    this.ready = this.add.image(this.sys.game.config.width/2, scale(75), 'spritesheet', 'ready').setScale(SCALE);
     this.tap = this.add.image((this.sys.game.config.width/2) + scale(10), scale(120), 'spritesheet', 'tap').setScale(SCALE);
 
   };
