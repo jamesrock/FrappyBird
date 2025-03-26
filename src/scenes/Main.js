@@ -99,7 +99,7 @@ export class Main extends Scene {
     this.createOpenerScene();
     this.createScores();
     this.setScene('opener');
-    this.setScene('score');
+    // this.setScene('score');
 
     this.flash = this.add.graphics();
     this.flash.fillStyle(0xffffff, 1);
