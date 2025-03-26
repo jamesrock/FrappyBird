@@ -1,7 +1,7 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
 
-const SCALE = 9;
+const SCALE = 8;
 
 const scale = (a) => {
   return a*SCALE;
