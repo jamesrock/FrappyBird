@@ -134,7 +134,7 @@ export class Main extends Scene {
   createReadyScene() {
     
     this.ready = this.add.image(this.sys.game.config.width/2, scale(70), 'spritesheet', 'ready').setScale(SCALE);
-    this.tap = this.add.image((this.sys.game.config.width/2) + 10, scale(120), 'spritesheet', 'tap').setScale(SCALE);
+    this.tap = this.add.image((this.sys.game.config.width/2) + scale(10), scale(120), 'spritesheet', 'tap').setScale(SCALE);
 
   };
   createGameOverScene() {
@@ -145,9 +145,14 @@ export class Main extends Scene {
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, scale(120 + mover), 'spritesheet', 'scoreboard').setScale(SCALE);
     this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(155), 'spritesheet', 'ok-button').setScale(SCALE);
     this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(155), 'spritesheet', 'share-button').setScale(SCALE);
+    
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
     this.medal.x = (this.sys.game.config.width/2) - scale(32);
     this.medal.y = scale(123 + mover);
+
+    this.newBest = this.add.image(0, 0, 'spritesheet', 'new-best').setScale(SCALE).setDisplayOrigin(0, 0);
+    this.newBest.x = ((this.sys.game.config.width/2) + scale(10));
+    this.newBest.y = scale(131 + mover);
 
     this.okButton.setInteractive();
     this.shareButton.setInteractive();
@@ -161,6 +166,9 @@ export class Main extends Scene {
 
     this.shareButton.on('pointerdown', () => {
       this.shareButton.y += BUTTON_MOVEMENT;
+    }).on('pointerup', () => {
+      this.shareButton.y -= BUTTON_MOVEMENT;
+      // this.setScene('share');
     });
 
   };
@@ -171,10 +179,8 @@ export class Main extends Scene {
 
     this.bestTens = this.add.sprite(0, 0, 'bestTens').setScale(SCALE).setDisplayOrigin(0, 0);
     this.bestUnits = this.add.sprite(0, 0, 'bestUnits').setScale(SCALE).setDisplayOrigin(0, 0);
-    
-    this.newBest = this.add.image(0, 0, 'spritesheet', 'new-best').setScale(SCALE).setDisplayOrigin(0, 0);
-    this.newBest.x = ((this.sys.game.config.width/2) + 10);
-    this.newBest.y = 131;
+
+    return this;
 
   };
   updateScores() {
@@ -355,8 +361,8 @@ export class Main extends Scene {
     this.scoreBoard.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
-    this.newBest.visible = false;
     this.medal.visible = false;
+    this.newBest.visible = false;
     // ready
     this.ready.visible = false;
     this.tap.visible = false;
@@ -387,12 +393,8 @@ export class Main extends Scene {
         this.scoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
-        if(this.isNewBest) {
-          this.newBest.visible = true;
-        };
-        if(this.points>=10) {
-          this.medal.visible = true;
-        };
+        this.newBest.visible = this.isNewBest;
+        this.medal.visible = this.points>=10;
       break;
       case 'score':
         this.title.visible = true;
