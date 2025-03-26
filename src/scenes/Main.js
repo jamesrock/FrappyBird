@@ -99,6 +99,7 @@ export class Main extends Scene {
     this.createOpenerScene();
     this.createScores();
     this.setScene('opener');
+    // this.setScene('score');
 
     this.flash = this.add.graphics();
     this.flash.fillStyle(0xffffff, 1);
@@ -139,20 +140,27 @@ export class Main extends Scene {
   };
   createGameOverScene() {
 
-    const mover = 20;
+    this.entireScoreBoard = this.add.container();
+    this.entireScoreBoard.y = scale(140);
     
-    this.gameOver = this.add.image(this.sys.game.config.width/2, scale(70 + mover), 'spritesheet', 'game-over').setScale(SCALE);
-    this.scoreBoard = this.add.image(this.sys.game.config.width/2, scale(120 + mover), 'spritesheet', 'scoreboard').setScale(SCALE);
+    this.gameOver = this.add.image(this.sys.game.config.width/2, scale(90), 'spritesheet', 'game-over').setScale(SCALE);
+    this.scoreBoard = this.add.image(this.sys.game.config.width/2, 0, 'spritesheet', 'scoreboard').setScale(SCALE);
     this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(200), 'spritesheet', 'ok-button').setScale(SCALE);
     this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(200), 'spritesheet', 'share-button').setScale(SCALE);
     
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
     this.medal.x = (this.sys.game.config.width/2) - scale(32);
-    this.medal.y = scale(123 + mover);
+    this.medal.y = scale(3);
 
     this.newBest = this.add.image(0, 0, 'spritesheet', 'new-best').setScale(SCALE).setDisplayOrigin(0, 0);
-    this.newBest.x = ((this.sys.game.config.width/2) + scale(10));
-    this.newBest.y = scale(131 + mover);
+    this.newBest.x = ((this.sys.game.config.width/2) + scale(7));
+    this.newBest.y = scale(11);
+
+    this.scoreBoardTens = this.add.sprite(100, 0, 'scoreBoardTens').setScale(SCALE).setDisplayOrigin(0, 0);
+    this.scoreBoardUnits = this.add.sprite(0, 0, 'scoreBoardUnits').setScale(SCALE).setDisplayOrigin(0, 0);
+
+    this.bestTens = this.add.sprite(0, 0, 'bestTens').setScale(SCALE).setDisplayOrigin(0, 0);
+    this.bestUnits = this.add.sprite(0, 0, 'bestUnits').setScale(SCALE).setDisplayOrigin(0, 0);
 
     this.okButton.setInteractive();
     this.shareButton.setInteractive();
@@ -171,14 +179,21 @@ export class Main extends Scene {
       // this.setScene('share');
     });
 
+    this.entireScoreBoard.add([
+      this.scoreBoard, 
+      this.medal, 
+      this.newBest, 
+      this.scoreBoardTens, 
+      this.scoreBoardUnits, 
+      this.bestTens, 
+      this.bestUnits
+    ]);
+
   };
   createScores() {
     
     this.scoreTens = this.add.sprite(0, 0, 'scoreTens').setScale(SCALE).setDisplayOrigin(0, 0);
     this.scoreUnits = this.add.sprite(0, 0, 'scoreUnits').setScale(SCALE).setDisplayOrigin(0, 0);
-
-    this.bestTens = this.add.sprite(0, 0, 'bestTens').setScale(SCALE).setDisplayOrigin(0, 0);
-    this.bestUnits = this.add.sprite(0, 0, 'bestUnits').setScale(SCALE).setDisplayOrigin(0, 0);
 
     return this;
 
@@ -187,22 +202,24 @@ export class Main extends Scene {
 
     const scoreValues = [Math.floor(this.points / 10), this.points % 10];
     const bestValues = [Math.floor(this.best / 10), this.best % 10];
-    const mover = 20;
     let scoreX = ((this.sys.game.config.width/2) - (scale(this.scoreTens.width)/2));
-    let scoreY = scale(30);
-    let bestX = ((this.sys.game.config.width/2) - (scale(this.bestTens.width)/2));
-    let bestY = scale(20);
+    let scoreY = scale(40);
     let medalFrame = 0;
     let medalTarget = this.points;
     
     this.scoreTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
     this.scoreUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
 
+    this.scoreBoardTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
+    this.scoreBoardUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
+
     this.bestTens.setTexture('spritesheet', `digit-${bestValues[TENS]}`);
     this.bestUnits.setTexture('spritesheet', `digit-${bestValues[UNITS]}`);
 
     this.bestTens.visible = false;
     this.bestUnits.visible = false;
+    this.scoreBoardTens.visible = false;
+    this.scoreBoardUnits.visible = false;
 
     switch(this.scene) {
       case 'opener':
@@ -211,8 +228,6 @@ export class Main extends Scene {
       break;
       case 'ready':
       case 'play':
-      case 'gameover':
-      case 'score':
         if(scoreValues[TENS]>0) {
           this.scoreTens.visible = true;
           this.scoreUnits.visible = true;
@@ -222,19 +237,17 @@ export class Main extends Scene {
           this.scoreUnits.visible = true;
         };
       break;
-    };
-
-    switch(this.scene) {
       case 'gameover':
       case 'score':
-        
-        scoreX = (this.sys.game.config.width/2) + scale(38);
-        scoreX -= scoreValues[TENS]>0?scale(4):0;
-        scoreY = scale(108 + mover);
 
-        bestX = ((this.sys.game.config.width/2) + scale(38));
-        bestX -= bestValues[TENS]>0?scale(4):0;
-        bestY = scoreY + scale(21);
+        if(scoreValues[TENS]>0) {
+          this.scoreBoardTens.visible = true;
+          this.scoreBoardUnits.visible = true;
+        }
+        else {
+          this.scoreBoardTens.visible = false;
+          this.scoreBoardUnits.visible = true;
+        };
 
         if(bestValues[TENS]>0) {
           this.bestTens.visible = true;
@@ -254,27 +267,25 @@ export class Main extends Scene {
       break;
     };
 
+    this.scoreUnits.x = scoreX;
+    this.scoreUnits.y = scoreY;
+    this.scoreTens.x = (this.scoreUnits.x - scale(this.scoreTens.width));
+    this.scoreTens.y = this.scoreUnits.y;
+
     if(scoreValues[TENS]>0) {
-      this.scoreTens.x = (scoreX - (scale(this.scoreTens.width)/2));
-      this.scoreTens.y = scoreY;
-      this.scoreUnits.x = (this.scoreTens.x + scale(this.scoreTens.width));
-      this.scoreUnits.y = this.scoreTens.y;
-    }
-    else {
-      this.scoreUnits.x = scoreX;
-      this.scoreUnits.y = scoreY;
+      this.scoreUnits.x += scale(2);
+      this.scoreTens.x += scale(2);
     };
 
-    if(bestValues[TENS]>0) {
-      this.bestTens.x = (bestX - (scale(this.bestTens.width)/2));
-      this.bestTens.y = bestY;
-      this.bestUnits.x = (this.bestTens.x + scale(this.bestTens.width));
-      this.bestUnits.y = this.bestTens.y;
-    }
-    else {
-      this.bestUnits.x = bestX;
-      this.bestUnits.y = bestY;
-    };
+    this.scoreBoardUnits.x = scale(150);
+    this.scoreBoardUnits.y = scale(-12);
+    this.scoreBoardTens.x = (this.scoreBoardUnits.x - scale(this.scoreBoardTens.width));
+    this.scoreBoardTens.y = this.scoreBoardUnits.y;
+
+    this.bestUnits.x = scale(150);
+    this.bestUnits.y = scale(9);
+    this.bestTens.x = (this.bestUnits.x - scale(this.bestTens.width));
+    this.bestTens.y = this.bestUnits.y;
 
     if(medalTarget>=40) {
       medalFrame = 3;
@@ -358,11 +369,11 @@ export class Main extends Scene {
 
     // gameover
     this.gameOver.visible = false;
-    this.scoreBoard.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
     this.medal.visible = false;
     this.newBest.visible = false;
+    this.entireScoreBoard.visible = false;
     // ready
     this.ready.visible = false;
     this.tap.visible = false;
@@ -390,7 +401,7 @@ export class Main extends Scene {
       break;
       case 'gameover':
         this.gameOver.visible = true;
-        this.scoreBoard.visible = true;
+        this.entireScoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
         this.newBest.visible = this.isNewBest;
@@ -398,7 +409,7 @@ export class Main extends Scene {
       break;
       case 'score':
         this.title.visible = true;
-        this.scoreBoard.visible = true;
+        this.entireScoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
         if(this.best>=10) {
@@ -465,6 +476,7 @@ export class Main extends Scene {
   playFlashTween() {
 
     this.flash.alpha = 1;
+    this.entireScoreBoard.y = (this.sys.game.config.height + scale(30));
     
     this.tweens.add({
       targets: this.flash,
@@ -472,7 +484,20 @@ export class Main extends Scene {
       ease: 'Power0',
       duration: 250,
       repeat: 0,
-      yoyo: false
+      yoyo: false,
+      onComplete: () => {
+        
+        this.tweens.add({
+          targets: this.entireScoreBoard,
+          y: { start: (this.sys.game.config.height + scale(30)), to: scale(140) },
+          ease: 'Bounce',
+          duration: 1000,
+          repeat: 0,
+          yoyo: false,
+          // delay: 250
+        });
+        
+      }
     });
 
   };
