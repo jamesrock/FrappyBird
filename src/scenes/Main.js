@@ -99,7 +99,7 @@ export class Main extends Scene {
     this.createOpenerScene();
     this.createScores();
     this.setScene('opener');
-    // this.setScene('score');
+    this.setScene('score');
 
     this.flash = this.add.graphics();
     this.flash.fillStyle(0xffffff, 1);
@@ -277,12 +277,12 @@ export class Main extends Scene {
       this.scoreTens.x += scale(2);
     };
 
-    this.scoreBoardUnits.x = scale(150);
+    this.scoreBoardUnits.x = (this.sys.game.config.width/2) + scale(38);
     this.scoreBoardUnits.y = scale(-12);
     this.scoreBoardTens.x = (this.scoreBoardUnits.x - scale(this.scoreBoardTens.width));
     this.scoreBoardTens.y = this.scoreBoardUnits.y;
 
-    this.bestUnits.x = scale(150);
+    this.bestUnits.x = (this.sys.game.config.width/2) + scale(38);
     this.bestUnits.y = scale(9);
     this.bestTens.x = (this.bestUnits.x - scale(this.bestTens.width));
     this.bestTens.y = this.bestUnits.y;
