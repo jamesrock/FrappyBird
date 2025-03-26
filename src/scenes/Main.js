@@ -108,10 +108,10 @@ export class Main extends Scene {
   };
   createOpenerScene() {
     
-    this.title = this.add.image(0, scale(60), 'spritesheet', 'title').setScale(SCALE).setDisplayOrigin(0, 0);
+    this.title = this.add.image(0, scale(70), 'spritesheet', 'title').setScale(SCALE).setDisplayOrigin(0, 0);
     this.title.x = (this.sys.game.config.width/2) - (scale(this.title.width)/2) - scale(10);
-    this.startButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(170), 'spritesheet', 'start-button').setScale(SCALE);
-    this.scoreButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(170), 'spritesheet', 'score-button').setScale(SCALE);
+    this.startButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(200), 'spritesheet', 'start-button').setScale(SCALE);
+    this.scoreButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(200), 'spritesheet', 'score-button').setScale(SCALE);
 
     this.startButton.setInteractive();
     this.scoreButton.setInteractive();
@@ -139,12 +139,12 @@ export class Main extends Scene {
   };
   createGameOverScene() {
 
-    const mover = 0;
+    const mover = 20;
     
     this.gameOver = this.add.image(this.sys.game.config.width/2, scale(70 + mover), 'spritesheet', 'game-over').setScale(SCALE);
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, scale(120 + mover), 'spritesheet', 'scoreboard').setScale(SCALE);
-    this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(170), 'spritesheet', 'ok-button').setScale(SCALE);
-    this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(170), 'spritesheet', 'share-button').setScale(SCALE);
+    this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(200), 'spritesheet', 'ok-button').setScale(SCALE);
+    this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(200), 'spritesheet', 'share-button').setScale(SCALE);
     
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
     this.medal.x = (this.sys.game.config.width/2) - scale(32);
@@ -187,7 +187,7 @@ export class Main extends Scene {
 
     const scoreValues = [Math.floor(this.points / 10), this.points % 10];
     const bestValues = [Math.floor(this.best / 10), this.best % 10];
-    const mover = 0;
+    const mover = 20;
     let scoreX = ((this.sys.game.config.width/2) - (scale(this.scoreTens.width)/2));
     let scoreY = scale(30);
     let bestX = ((this.sys.game.config.width/2) - (scale(this.bestTens.width)/2));
