@@ -219,7 +219,7 @@ export class Main extends Scene {
       return;
     };
     
-    this.frappy.setVelocityY(-140);
+    this.frappy.setVelocityY(this.FLAP);
     this.sound.play('wing');
 
   };
@@ -475,6 +475,7 @@ export class Main extends Scene {
   PIPE_SPACE = 50;
   PIPE_GAP = 100;
   GRAVITY = 350;
+  FLAP = -150;
   isNewBest = false;
   dead = false;
   paused = true;
