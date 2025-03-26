@@ -31,9 +31,6 @@ export class Main extends Scene {
     this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1, yoyo: true });
     this.anims.create({ key: 'number', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'digit-', end: 9, zeroPad: 0 }), repeat: 0 });
     this.anims.create({ key: 'medal', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'medal-', end: 3, zeroPad: 0 }), repeat: 0 });
-    
-    this.frappy = this.physics.add.sprite(0, 0, 'frappy');
-    this.frappy.setSize(17, 12).setOffset(0, 0).setCircle(6, 3, 0);
 
     this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setDisplayOrigin(0, 0);
     this.point.displayHeight = this.sys.game.config.height;
@@ -60,6 +57,8 @@ export class Main extends Scene {
     floor2.y = floor1.y;
     floor3.y = floor2.y;
 
+    this.frappy = this.physics.add.sprite(0, 0, 'frappy');
+    this.frappy.setSize(17, 12).setOffset(0, 0).setCircle(6, 4, 0);
     this.physics.add.collider(this.frappy, this.point, this.pointHandler);
 
     this.floors.forEach((floor) => {
@@ -67,11 +66,9 @@ export class Main extends Scene {
       floor.setImmovable();
     });
 
-    this.pipes.forEach((pipeGroup) => {
-      this.physics.add.collider(this.frappy, pipeGroup[0], this.hitHandler);
-      this.physics.add.collider(this.frappy, pipeGroup[1], this.hitHandler);
-      pipeGroup[0].setImmovable();
-      pipeGroup[1].setImmovable();
+    this.pipes.flatMap((group) => group).forEach((pipe) => {
+      this.physics.add.collider(this.frappy, pipe, this.hitHandler, () => (!this.dead));
+      pipe.setImmovable();
     });
 
     this.input.on('pointerdown', () => {
@@ -445,8 +442,7 @@ export class Main extends Scene {
     };
     this.playFlashTween();
     this.sound.play('hit');
-    this.frappy.stop();
-    // this.frappy.x -= 1;
+    this.frappy.setVelocity(0).stop();
     this.dead = true;
     if(this.points > this.best) {
       this.best = this.points;
