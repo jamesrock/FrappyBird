@@ -73,7 +73,7 @@ export class Main extends Scene {
     this.physics.add.collider(this.frappy, this.point, this.pointHandler);
 
     this.frappy.setScale(SCALE);
-    // this.frappy.setAngle(-11);
+    // this.frappy.setAngle(-50);
 
     this.floors.forEach((floor) => {
       this.physics.add.collider(this.frappy, floor, this.hitHandler);
@@ -185,9 +185,9 @@ export class Main extends Scene {
     const scoreValues = [Math.floor(this.points / 10), this.points % 10];
     const bestValues = [Math.floor(this.best / 10), this.best % 10];
     const mover = -10;
-    let scoreX = ((this.sys.game.config.width/2) - (this.scoreTens.width/2));
+    let scoreX = ((this.sys.game.config.width/2) - (scale(this.scoreTens.width)/2));
     let scoreY = scale(30);
-    let bestX = ((this.sys.game.config.width/2) - (this.bestTens.width/2));
+    let bestX = ((this.sys.game.config.width/2) - (scale(this.bestTens.width)/2));
     let bestY = scale(20);
     let medalFrame = 0;
     let medalTarget = this.points;
@@ -329,8 +329,7 @@ export class Main extends Scene {
       this.pipes.push(this.pipes.shift());
     };
 
-    // this.frappy.angle = deflate(this.frappy.body.velocity.y);
-    console.log(this.frappy.body.velocity.y);
+    this.frappy.setAngle(deflate(this.frappy.body.velocity.y)/5);
 
   };
   jump() {
@@ -434,7 +433,7 @@ export class Main extends Scene {
     this.points = 0;
     this.isNewBest = false;
     this.updateScores();
-    this.frappy.setGravityY(0).setVelocityY(0).play('fly');
+    this.frappy.setGravityY(0).setVelocityY(0).setAngle(0).play('fly');
 
     return this;
 
@@ -454,7 +453,7 @@ export class Main extends Scene {
     };
     this.playFlashTween();
     this.sound.play('hit');
-    this.frappy.setVelocity(0).stop();
+    this.frappy.stop();
     this.dead = true;
     if(this.points > this.best) {
       this.best = this.points;
@@ -483,7 +482,7 @@ export class Main extends Scene {
   PIPE_SPACE = scale(50);
   PIPE_GAP = scale(100);
   GRAVITY = scale(350);
-  FLAP = scale(-150);
+  FLAP = scale(-160);
   isNewBest = false;
   dead = false;
   paused = true;
