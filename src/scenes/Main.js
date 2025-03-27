@@ -1,10 +1,5 @@
 import { FrappyScene } from './FrappyScene';
-
-const SCALE = 8;
-
-const scale = (a) => {
-  return a*SCALE;
-};
+import { SCALE, scale } from '../globals';
 
 export class Main extends FrappyScene {
   constructor() {
@@ -14,14 +9,14 @@ export class Main extends FrappyScene {
   };
   create() {
 
-    this.cameras.main.setBackgroundColor(0X7BC5CD);
+    this.cameras.main.setBackgroundColor(this.BG_COLOR);
 
     this.createBackgrounds();
     this.createPipes();
-    this.createGameOverScene();
     this.createReadyScene();
     this.createFloors();
     this.createScores();
+    this.createGameOverScene();
 
     this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setScale(SCALE).setDisplayOrigin(0, 0);
     this.point.displayHeight = this.sys.game.config.height;
@@ -84,9 +79,8 @@ export class Main extends FrappyScene {
     this.gameOver.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
-    this.medal.visible = false;
-    this.newBest.visible = false;
     this.entireScoreBoard.visible = false;
+    
     // ready
     this.ready.visible = false;
     this.tap.visible = false;
@@ -98,17 +92,17 @@ export class Main extends FrappyScene {
         this.ready.visible = true;
         this.tap.visible = true;
       break;
+      case 'play':
+        this.paused = false;
+        this.frappy.setGravityY(this.GRAVITY);
+      break;
       case 'gameover':
         this.gameOver.visible = true;
         this.entireScoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
-        this.newBest.visible = this.isNewBest;
-        this.medal.visible = this.points>=10;
-      break;
-      case 'play':
-        this.paused = false;
-        this.frappy.setGravityY(this.GRAVITY);
+        this.scoreTens.visible = false;
+        this.scoreUnits.visible = false;
       break;
     };
 
@@ -157,6 +151,7 @@ export class Main extends FrappyScene {
     this.sound.play('hit');
     this.frappy.stop();
     this.dead = true;
+    this.playScoreBoardTween();
     if(this.points > this.best) {
       this.best = this.points;
       this.isNewBest = true;

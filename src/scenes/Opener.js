@@ -1,10 +1,5 @@
 import { FrappyScene } from './FrappyScene';
-
-const SCALE = 8;
-
-const scale = (a) => {
-  return a*SCALE;
-};
+import { SCALE, scale } from '../globals';
 
 export class Opener extends FrappyScene {
   constructor() {
@@ -14,7 +9,7 @@ export class Opener extends FrappyScene {
   };
   create() {
 
-    this.cameras.main.setBackgroundColor(0X7BC5CD);
+    this.cameras.main.setBackgroundColor(this.BG_COLOR);
 
     this.createBackgrounds();
 
@@ -83,8 +78,6 @@ export class Opener extends FrappyScene {
     this.gameOver.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
-    this.medal.visible = false;
-    this.newBest.visible = false;
     this.entireScoreBoard.visible = false;
 
     this.updateScores();
@@ -98,9 +91,6 @@ export class Opener extends FrappyScene {
         this.entireScoreBoard.visible = true;
         this.okButton.visible = true;
         this.shareButton.visible = true;
-        if(this.best>=10) {
-          this.medal.visible = true;
-        };
       break;
     };
 

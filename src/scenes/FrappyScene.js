@@ -1,19 +1,6 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
-
-const SCALE = 8;
-
-const scale = (a) => {
-  return a*SCALE;
-};
-
-const deflate = (a) => {
-  return a/SCALE;
-};
-
-const getRandom = (min, max) => {
-  return (Math.floor(Math.random()*((max-min)+1))+min);
-};
+import { SCALE, scale, deflate, getRandom } from '../globals';
 
 const TENS = 0;
 const UNITS = 1;
@@ -56,6 +43,7 @@ export class FrappyScene extends Scene {
     this.bestUnits.visible = false;
     this.scoreBoardTens.visible = false;
     this.scoreBoardUnits.visible = false;
+    this.newBest.visible = this.isNewBest;
 
     switch(this.subScene) {
       case 'opener':
@@ -102,6 +90,8 @@ export class FrappyScene extends Scene {
         medalTarget = this.best;
       break;
     };
+
+    this.medal.visible = medalTarget>=10;
 
     this.scoreUnits.x = scoreX;
     this.scoreUnits.y = scoreY;
@@ -187,93 +177,18 @@ export class FrappyScene extends Scene {
 		return getRandom(this.PIPE_MIN_Y, this.PIPE_MAX_Y);
 
 	};
-  setScene(scene) {
+  playScoreBoardTween() {
 
-    // console.log(`setScene(${scene})`);
-
-    this.scene = scene;
-
-    this.frappy.visible = true;
-    // gameover
-    this.gameOver.visible = false;
-    this.okButton.visible = false;
-    this.shareButton.visible = false;
-    this.medal.visible = false;
-    this.newBest.visible = false;
-    this.entireScoreBoard.visible = false;
-    // ready
-    this.ready.visible = false;
-    this.tap.visible = false;
-    // opener
-    this.openingContainer.visible = false;
-    this.startButton.visible = false;
-    this.scoreButton.visible = false;
-
-    this.updateScores();
-
-    switch(this.scene) {
-      case 'opener':
-        this.reset();
-        this.openingContainer.visible = true;
-        this.startButton.visible = true;
-        this.scoreButton.visible = true;
-        this.frappy.visible = false;
-      break;
-      case 'ready':
-        this.ready.visible = true;
-        this.tap.visible = true;
-      break;
-      case 'gameover':
-        this.gameOver.visible = true;
-        this.entireScoreBoard.visible = true;
-        this.okButton.visible = true;
-        this.shareButton.visible = true;
-        this.newBest.visible = this.isNewBest;
-        this.medal.visible = this.points>=10;
-      break;
-      case 'score':
-        this.openingContainer.visible = true;
-        this.entireScoreBoard.visible = true;
-        this.okButton.visible = true;
-        this.shareButton.visible = true;
-        if(this.best>=10) {
-          this.medal.visible = true;
-        };
-      break;
-      case 'play':
-        this.paused = false;
-        this.frappy.setGravityY(this.GRAVITY);
-      break;
-    };
-
-    return this;
-
-  };
-  playFlashTween() {
-
-    this.flash.alpha = 1;
     this.entireScoreBoard.y = (this.sys.game.config.height + scale(30));
-    
+
     this.tweens.add({
-      targets: this.flash,
-      alpha: { start: 1, to: 0 },
-      ease: 'Power0',
-      duration: 250,
+      targets: this.entireScoreBoard,
+      y: { start: (this.sys.game.config.height + scale(30)), to: scale(140) },
+      ease: 'Quint.easeOut',
+      duration: 800,
       repeat: 0,
       yoyo: false,
-      onComplete: () => {
-        
-        this.tweens.add({
-          targets: this.entireScoreBoard,
-          y: { start: (this.sys.game.config.height + scale(30)), to: scale(140) },
-          ease: 'Bounce',
-          duration: 1000,
-          repeat: 0,
-          yoyo: false,
-          // delay: 250
-        });
-        
-      }
+      delay: 250
     });
 
   };
@@ -327,8 +242,8 @@ export class FrappyScene extends Scene {
     this.medal.y = scale(3);
 
     this.newBest = this.add.image(0, 0, 'spritesheet', 'new-best').setScale(SCALE).setDisplayOrigin(0, 0);
-    this.newBest.x = ((this.sys.game.config.width/2) + scale(7));
-    this.newBest.y = scale(11);
+    this.newBest.x = ((this.sys.game.config.width/2) + scale(10));
+    this.newBest.y = scale(0);
 
     this.scoreBoardTens = this.add.sprite(100, 0, 'scoreBoardTens').setScale(SCALE).setDisplayOrigin(0, 0);
     this.scoreBoardUnits = this.add.sprite(0, 0, 'scoreBoardUnits').setScale(SCALE).setDisplayOrigin(0, 0);
@@ -373,6 +288,7 @@ export class FrappyScene extends Scene {
   GRAVITY = scale(350);
   FLAP = scale(-160);
   BUTTON_MOVEMENT = scale(1);
+  BG_COLOR = 0X7BC5CD;
   isNewBest = false;
   dead = false;
   paused = true;
