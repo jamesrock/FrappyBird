@@ -9,7 +9,6 @@ const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3
 const config = {
   type: Phaser.AUTO,
   parent: 'app',
-  // backgroundColor: '0X7BC5CD',
   backgroundColor: '0X000000',
   pixelArt: true,
   width: (size/ratio),
