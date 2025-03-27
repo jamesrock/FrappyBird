@@ -1,5 +1,6 @@
 import { Game } from 'phaser';
-import { Preloader } from './preloader';
+import { Preload } from './scenes/Preload';
+import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
 let size = (window.innerHeight * devicePixelRatio);
@@ -8,7 +9,8 @@ const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3
 const config = {
   type: Phaser.AUTO,
   parent: 'app',
-  backgroundColor: '0X7BC5CD',
+  // backgroundColor: '0X7BC5CD',
+  backgroundColor: '0X000000',
   pixelArt: true,
   width: (size/ratio),
   height: size,
@@ -23,7 +25,8 @@ const config = {
     }
   },
   scene: [
-    Preloader,
+    Preload,
+    Opener,
     Main,
   ]
 };

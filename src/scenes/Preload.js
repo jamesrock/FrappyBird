@@ -1,9 +1,11 @@
-import { Scene } from 'phaser';
-import { spritesheet } from './spritesheet';
+import { spritesheet } from '../spritesheet';
+import { FrappyScene } from './FrappyScene';
 
-export class Preloader extends Scene {
+export class Preload extends FrappyScene {
   constructor() {
-    super('Preloader');
+    
+    super('preload');
+
   };
   preload() {
       
@@ -17,8 +19,9 @@ export class Preloader extends Scene {
 
   };
   create() {
-    
-    this.scene.start('Main');
+
+    this.createAnimations();
+    this.scene.start('opener');
 
   };
 };
