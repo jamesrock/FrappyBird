@@ -9,8 +9,8 @@ const inflate = (a) => {
 
 const maxWidth = 650;
 const displayHeight = window.navigator.standalone ? '100vh' : '100dvh';
-
-document.body.style.height = displayHeight;
+// document.body.style.height = displayHeight;
+document.documentElement.style.height = displayHeight;
 // document.body.style.backgroundColor = window.navigator.standalone ? 'black' : 'white';
 // document.querySelector('#app').style.height = displayHeight;
 // let ratio = window.navigator.standalone ? (window.outerHeight/window.outerWidth) : (2/1);
