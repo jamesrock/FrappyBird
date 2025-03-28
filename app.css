@@ -1,11 +1,11 @@
 html {
   height: 100vh;
+  height: 100lvh;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: white;
   height: 100%;
 }
 
@@ -23,8 +23,3 @@ canvas {
   max-width: 650px;
 }
 
-@media (display-mode: standalone) {
-  body {
-    background-color: black;
-  }
-}
