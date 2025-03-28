@@ -10,15 +10,15 @@ const inflate = (a) => {
 const maxWidth = 650;
 
 window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
-const ratio = window.navigator.standalone ? (window.outerHeight / window.outerWidth) : (2/1);
+let ratio = window.navigator.standalone ? (window.outerHeight/window.outerWidth) : (window.innerHeight/window.innerWidth);
+
+if(window.matchMedia(`(min-width: ${maxWidth}px)`).matches && !window.navigator.standalone) {
+  ratio = (2/1);
+};
 
 let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
 width = width > maxWidth ? maxWidth : width;
 let height = (width*ratio);
-
-// if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
-//   // width = (height/ratio);
-// };
 
 // export const pushpull = height < 852 ? 852 - height : 0;
 export const pushpull = 0;
