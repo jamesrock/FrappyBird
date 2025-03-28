@@ -14,14 +14,10 @@ window.document.body.style.height = window.navigator.standalone ? '100vh' : '100
 let ratio = (2.167/1);
 let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
 width = width > maxWidth ? maxWidth : width;
-let height = (width*ratio);
-
-console.log(width, height);
+let height = (width*ratio); 
 
 width = inflate(width);
 height = inflate(height);
-
-console.log(width, height);
 
 const config = {
   type: Phaser.AUTO,
@@ -43,18 +39,5 @@ const config = {
     Main,
   ]
 };
-
-console.log('init standard', inflate(window.innerWidth), inflate(window.innerHeight));
-console.log('init client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
-
-window.addEventListener('DOMContentLoaded', function() {
-  console.log('loaded standard', inflate(window.innerWidth), inflate(window.innerHeight));
-  console.log('loaded client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
-});
-
-window.addEventListener('resize', function() {
-  console.log('resize standard', inflate(window.innerWidth), inflate(window.innerHeight));
-  console.log('resize client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
-});
 
 new Game(config);
