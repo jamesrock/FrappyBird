@@ -38,4 +38,8 @@ window.addEventListener('DOMContentLoaded', function() {
   console.log(width, height);
 });
 
+window.addEventListener('resize', function() {
+  console.log((window.innerWidth * window.devicePixelRatio), (window.innerHeight * window.devicePixelRatio));
+});
+
 new Game(config);
