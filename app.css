@@ -1,14 +1,11 @@
 html {
-  /* background-color: #7BC5CD; */
   height: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
-  color: white;
-  background-color: black;
-  /* background-color: #7BC5CD; */
+  background-color: white;
   height: 100%;
 }
 
@@ -18,6 +15,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: black;
 }
 
 canvas {
