@@ -1,8 +1,13 @@
+html {
+  height: 100vh;
+}
+
 body {
   margin: 0;
   padding: 0;
-  color: white;
+  height: 100%;
   background-color: black;
+  color: white;
 }
 
 #app {
@@ -14,8 +19,6 @@ body {
 }
 
 canvas {
-  /* height: 100%; */
   width: 100%;
-  /* object-fit: cover; */
   max-width: 650px;
 }
