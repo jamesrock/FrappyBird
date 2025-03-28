@@ -9,7 +9,7 @@ const inflate = (a) => {
 
 const maxWidth = 650;
 
-// window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
+window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
 // let ratio = window.navigator.standalone ? (window.outerHeight/window.outerWidth) : (2/1);
 let ratio = (2.167/1);
 let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
