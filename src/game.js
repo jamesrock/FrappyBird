@@ -37,4 +37,8 @@ const config = {
   ]
 };
 
+window.addEventListener('DOMContentLoaded', function() {
+  console.log(width, height);
+});
+
 new Game(config);
