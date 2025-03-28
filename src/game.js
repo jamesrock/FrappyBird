@@ -7,6 +7,8 @@ const inflate = (a) => {
   return a*window.devicePixelRatio;
 };
 
+window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
+
 let width = inflate(window.document.body.clientWidth);
 let height = inflate(window.document.body.clientHeight);
 const ratio = (1.6/1);
