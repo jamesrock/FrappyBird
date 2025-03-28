@@ -3,8 +3,12 @@ import { Preload } from './scenes/Preload';
 import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
-let width = (window.innerWidth * window.devicePixelRatio);
-let height = (window.innerHeight * window.devicePixelRatio);
+const inflate = (a) => {
+  return a*window.devicePixelRatio;
+};
+
+let width = inflate(window.innerWidth);
+let height = inflate(window.innerHeight);
 const ratio = (1.6/1);
 
 if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
@@ -36,11 +40,11 @@ const config = {
 
 window.addEventListener('DOMContentLoaded', function() {
   console.log('standard', width, height);
-  console.log('client', window.document.body.clientWidth, window.document.body.clientHeight);
+  console.log('client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
 });
 
 window.addEventListener('resize', function() {
-  console.log('resize', (window.innerWidth * window.devicePixelRatio), (window.innerHeight * window.devicePixelRatio));
+  console.log('resize', inflate(window.innerWidth), inflate(window.innerHeight));
 });
 
 new Game(config);
