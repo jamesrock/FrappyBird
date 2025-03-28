@@ -3,11 +3,8 @@ import { Preload } from './scenes/Preload';
 import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
-// const minHeight = (1300 * devicePixelRatio);
-
-let width = (window.innerWidth * devicePixelRatio);
-let height = (window.innerHeight * devicePixelRatio);
-// height = height < minHeight ? minHeight : height;
+let width = (window.innerWidth * window.devicePixelRatio);
+let height = (window.innerHeight * window.devicePixelRatio);
 const ratio = (1.6/1);
 
 if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
