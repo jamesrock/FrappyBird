@@ -15,10 +15,6 @@ let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
 width = width > maxWidth ? maxWidth : width;
 let height = (width*ratio);
 
-// export const pushpull = height < 852 ? 852 - height : 0;
-export const pushpull = 0;
-console.log('pushpull', pushpull);
-
 console.log(width, height);
 
 width = inflate(width);
