@@ -41,8 +41,8 @@ export class Main extends FrappyScene {
   };
   createReadyScene() {
     
-    this.ready = this.add.image(this.sys.game.config.width/2, scale(75), 'spritesheet', 'ready').setScale(SCALE);
-    this.tap = this.add.image((this.sys.game.config.width/2) + scale(10), scale(120), 'spritesheet', 'tap').setScale(SCALE);
+    this.ready = this.add.image(this.sys.game.config.width/2, scale(85), 'spritesheet', 'ready').setScale(SCALE);
+    this.tap = this.add.image((this.sys.game.config.width/2) + scale(10), scale(130), 'spritesheet', 'tap').setScale(SCALE);
     return this;
 
   };

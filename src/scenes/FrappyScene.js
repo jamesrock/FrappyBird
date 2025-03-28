@@ -26,7 +26,7 @@ export class FrappyScene extends Scene {
     const scoreValues = [Math.floor(this.points / 10), this.points % 10];
     const bestValues = [Math.floor(this.best / 10), this.best % 10];
     let scoreX = ((this.sys.game.config.width/2) - (scale(this.scoreTens.width)/2));
-    let scoreY = scale(40);
+    let scoreY = scale(50);
     let medalFrame = 0;
     let medalTarget = this.points;
     
