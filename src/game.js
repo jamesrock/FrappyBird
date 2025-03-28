@@ -15,7 +15,7 @@ if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalo
   width = (height/ratio);
 };
 
-console.log(width, height);
+
 
 const config = {
   type: Phaser.AUTO,
@@ -38,13 +38,17 @@ const config = {
   ]
 };
 
+console.log('init standard', inflate(window.innerWidth), inflate(window.innerHeight));
+console.log('init client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
+
 window.addEventListener('DOMContentLoaded', function() {
-  console.log('standard', width, height);
-  console.log('client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
+  console.log('loaded standard', inflate(window.innerWidth), inflate(window.innerHeight));
+  console.log('loaded client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
 });
 
 window.addEventListener('resize', function() {
-  console.log('resize', inflate(window.innerWidth), inflate(window.innerHeight));
+  console.log('resize standard', inflate(window.innerWidth), inflate(window.innerHeight));
+  console.log('resize client', inflate(window.document.body.clientWidth), inflate(window.document.body.clientHeight));
 });
 
 new Game(config);
