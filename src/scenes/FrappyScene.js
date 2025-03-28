@@ -238,7 +238,7 @@ export class FrappyScene extends Scene {
     this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), 0, 'spritesheet', 'ok-button').setScale(SCALE);
     this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), 0, 'spritesheet', 'share-button').setScale(SCALE);
 
-    this.okButton.y = (this.sys.game.config.height - scale(120));
+    this.okButton.y = (this.sys.game.config.height - scale(120) + pusher);
     this.shareButton.y = this.okButton.y;
     
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
