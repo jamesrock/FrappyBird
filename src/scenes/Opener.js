@@ -18,8 +18,11 @@ export class Opener extends FrappyScene {
     
     this.title = this.add.image(0, 0, 'spritesheet', 'title').setScale(SCALE).setDisplayOrigin(0, 0);
     this.title.x = (this.sys.game.config.width/2) - (scale(this.title.width)/2) - scale(10);
-    this.startButton = this.add.image((this.sys.game.config.width/2) - scale(25), scale(200), 'spritesheet', 'start-button').setScale(SCALE);
-    this.scoreButton = this.add.image((this.sys.game.config.width/2) + scale(25), scale(200), 'spritesheet', 'score-button').setScale(SCALE);
+    this.startButton = this.add.image((this.sys.game.config.width/2) - scale(25), 0, 'spritesheet', 'start-button').setScale(SCALE);
+    this.scoreButton = this.add.image((this.sys.game.config.width/2) + scale(25), 0, 'spritesheet', 'score-button').setScale(SCALE);
+
+    this.startButton.y = (this.sys.game.config.height - scale(120));
+    this.scoreButton.y = this.startButton.y;
 
     this.openingFrappy = this.add.sprite(0, 0, 'frappy').play('fly');
     this.openingFrappy.setScale(SCALE);
