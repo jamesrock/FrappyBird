@@ -3,13 +3,21 @@ import { Preload } from './scenes/Preload';
 import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
-let width = (window.innerWidth * devicePixelRatio);
-const height = (window.innerHeight * devicePixelRatio);
-const ratio = (3/2);
-
-if(window.matchMedia('(min-width: 600px)').matches) {
-  width = (height/ratio);
+const inflate = (a) => {
+  return a*window.devicePixelRatio;
 };
+
+const maxWidth = 650;
+
+window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
+// let ratio = window.navigator.standalone ? (window.outerHeight/window.outerWidth) : (2/1);
+let ratio = (2.167/1);
+let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
+width = width > maxWidth ? maxWidth : width;
+let height = (width*ratio); 
+
+width = inflate(width);
+height = inflate(height);
 
 const config = {
   type: Phaser.AUTO,
@@ -18,9 +26,6 @@ const config = {
   pixelArt: true,
   width,
   height,
-  scale: {
-    mode: Phaser.Scale.FIT
-  },
   physics: {
     default: 'arcade',
     arcade: {

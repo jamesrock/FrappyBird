@@ -16,23 +16,10 @@ export class Main extends FrappyScene {
     this.createFloors();
     this.createScores();
     this.createReadyScene();
+    this.createPoint();
+    this.createFrappy();
     this.createGameOverScene();
-
-    this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setScale(SCALE).setDisplayOrigin(0, 0);
-    this.point.displayHeight = this.sys.game.config.height;
-    this.point.alpha = 0;
-
-    this.frappy = this.physics.add.sprite(0, 0, 'frappy');
-    this.frappy.setScale(SCALE).setCircle(6, 3, 0);
-    this.physics.add.collider(this.frappy, this.point, this.pointHandler);
-
-    this.pipes.flatMap((group) => group).forEach((pipe) => {
-      this.physics.add.collider(this.frappy, pipe, this.hitHandler, () => (!this.dead));
-    });
-
-    this.floors.forEach((floor) => {
-      this.physics.add.collider(this.frappy, floor, this.hitHandler);
-    });
+    this.addColliders();
 
     this.input.on('pointerdown', () => {
       switch(this.subScene) {
@@ -45,7 +32,7 @@ export class Main extends FrappyScene {
         break;
       };
     });
-
+    
     this.reset();
     this.setScene('ready');
 
@@ -172,6 +159,36 @@ export class Main extends FrappyScene {
     const pipe3Bottom = this.physics.add.image(0, 0, 'spritesheet', 'pipe-bottom').setDisplayOrigin(0, 0).setImmovable().setScale(SCALE);
 
     this.pipes = [[pipe1Top, pipe1Bottom], [pipe2Top, pipe2Bottom], [pipe3Top, pipe3Bottom]];
+    return this;
+
+  };
+  createFrappy() {
+
+    this.frappy = this.physics.add.sprite(0, 0, 'frappy');
+    this.frappy.setScale(SCALE).setCircle(6, 3, 0);
+    return this;
+
+  };
+  addColliders() {
+    
+    this.physics.add.collider(this.frappy, this.point, this.pointHandler);
+
+    this.pipes.flatMap((group) => group).forEach((pipe) => {
+      this.physics.add.collider(this.frappy, pipe, this.hitHandler, () => (!this.dead));
+    });
+
+    this.floors.forEach((floor) => {
+      this.physics.add.collider(this.frappy, floor, this.hitHandler);
+    });
+
+    return this;
+
+  };
+  createPoint() {
+    
+    this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setScale(SCALE).setDisplayOrigin(0, 0);
+    this.point.displayHeight = this.sys.game.config.height;
+    this.point.alpha = 0;
     return this;
 
   };
