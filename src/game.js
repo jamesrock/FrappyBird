@@ -9,8 +9,8 @@ const inflate = (a) => {
 
 window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
 
-let width = inflate(window.document.body.clientWidth);
-let height = inflate(window.document.body.clientHeight);
+let width = inflate(window.innerWidth);
+let height = inflate(window.innerHeight);
 const ratio = (1.6/1);
 
 if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
