@@ -13,9 +13,9 @@ export class Main extends FrappyScene {
 
     this.createBackgrounds();
     this.createPipes();
-    this.createReadyScene();
     this.createFloors();
     this.createScores();
+    this.createReadyScene();
     this.createGameOverScene();
 
     this.point = this.physics.add.image(0, 0, 'spritesheet', 'pipe-top').setScale(SCALE).setDisplayOrigin(0, 0);
@@ -77,9 +77,9 @@ export class Main extends FrappyScene {
 
     // gameover
     this.gameOver.visible = false;
+    this.entireScoreBoard.visible = false;
     this.okButton.visible = false;
     this.shareButton.visible = false;
-    this.entireScoreBoard.visible = false;
     
     // ready
     this.ready.visible = false;
