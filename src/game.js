@@ -7,21 +7,29 @@ const inflate = (a) => {
   return a*window.devicePixelRatio;
 };
 
+const maxWidth = 650;
+
 window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
+const ratio = window.navigator.standalone ? (window.outerHeight / window.outerWidth) : (2/1);
 
 let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
-let height = window.navigator.standalone ? window.outerHeight : window.innerHeight;
-const ratio = (1.6/1);
+width = width > maxWidth ? maxWidth : width;
+let height = (width*ratio);
 
-if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
-  width = (height/ratio);
-};
+// if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
+//   // width = (height/ratio);
+// };
 
-export const pushpull = height < 852 ? 852 - height : 0;
+// export const pushpull = height < 852 ? 852 - height : 0;
+export const pushpull = 0;
 console.log('pushpull', pushpull);
+
+console.log(width, height);
 
 width = inflate(width);
 height = inflate(height);
+
+console.log(width, height);
 
 const config = {
   type: Phaser.AUTO,
