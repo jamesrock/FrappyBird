@@ -3,16 +3,21 @@ import { Preload } from './scenes/Preload';
 import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
-let size = (window.innerHeight * devicePixelRatio);
-const ratio = navigator.standalone ? (window.innerHeight/window.innerWidth) : (3/2);
+let width = (window.innerWidth * devicePixelRatio);
+const height = (window.innerHeight * devicePixelRatio);
+const ratio = (3/2);
+
+if(window.matchMedia('(min-width: 600px)').matches) {
+  width = (height/ratio);
+};
 
 const config = {
   type: Phaser.AUTO,
   parent: 'app',
   backgroundColor: '0X000000',
   pixelArt: true,
-  width: (size/ratio),
-  height: size,
+  width,
+  height,
   scale: {
     mode: Phaser.Scale.FIT
   },
