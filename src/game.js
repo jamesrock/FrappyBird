@@ -17,8 +17,8 @@ if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalo
   width = (height/ratio);
 };
 
-export const pusher = height < 852 ? 852 - height : 0;
-console.log('pusher', pusher);
+export const pushpull = height < 852 ? 852 - height : 0;
+console.log('pushpull', pushpull);
 
 width = inflate(width);
 height = inflate(height);

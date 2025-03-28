@@ -1,6 +1,6 @@
 import { FrappyScene } from './FrappyScene';
 import { SCALE, scale } from '../globals';
-import { pusher } from '../game';
+import { pushpull } from '../game';
 
 export class Opener extends FrappyScene {
   constructor() {
@@ -22,7 +22,7 @@ export class Opener extends FrappyScene {
     this.startButton = this.add.image((this.sys.game.config.width/2) - scale(25), 0, 'spritesheet', 'start-button').setScale(SCALE);
     this.scoreButton = this.add.image((this.sys.game.config.width/2) + scale(25), 0, 'spritesheet', 'score-button').setScale(SCALE);
 
-    this.startButton.y = (this.sys.game.config.height - scale(120) + pusher);
+    this.startButton.y = (this.sys.game.config.height - scale(120) + pushpull);
     this.scoreButton.y = this.startButton.y;
 
     this.openingFrappy = this.add.sprite(0, 0, 'frappy').play('fly');

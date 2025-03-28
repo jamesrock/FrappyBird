@@ -1,7 +1,7 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
 import { SCALE, scale, deflate, getRandom } from '../globals';
-import { pusher } from '../game';
+import { pushpull } from '../game';
 
 const TENS = 0;
 const UNITS = 1;
@@ -201,7 +201,7 @@ export class FrappyScene extends Scene {
 
     this.floors = [floor1, floor2, floor3];
 
-    floor1.y = (this.sys.game.config.height - scale(floor1.height) + pusher);
+    floor1.y = (this.sys.game.config.height - scale(floor1.height) + pushpull);
     floor2.y = floor1.y;
     floor3.y = floor2.y;
 
@@ -213,7 +213,7 @@ export class FrappyScene extends Scene {
     const background = this.add.image(0, 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
     const background2 = this.add.image(scale(background.width), 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
 
-    background.y = (this.sys.game.config.height - scale(background.height) + pusher);
+    background.y = (this.sys.game.config.height - scale(background.height) + pushpull);
     background2.y = background.y;
     
     return this;
@@ -231,14 +231,14 @@ export class FrappyScene extends Scene {
   createGameOverScene() {
 
     this.entireScoreBoard = this.add.container();
-    this.entireScoreBoard.y = scale(140);
+    this.entireScoreBoard.y = scale(140) - pushpull;
     
     this.gameOver = this.add.image(this.sys.game.config.width/2, scale(90), 'spritesheet', 'game-over').setScale(SCALE);
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, 0, 'spritesheet', 'scoreboard').setScale(SCALE);
     this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), 0, 'spritesheet', 'ok-button').setScale(SCALE);
     this.shareButton = this.add.image((this.sys.game.config.width/2) + scale(25), 0, 'spritesheet', 'share-button').setScale(SCALE);
 
-    this.okButton.y = (this.sys.game.config.height - scale(120) + pusher);
+    this.okButton.y = (this.sys.game.config.height - scale(120) + pushpull);
     this.shareButton.y = this.okButton.y;
     
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
