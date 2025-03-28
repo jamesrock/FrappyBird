@@ -9,13 +9,19 @@ const inflate = (a) => {
 
 window.document.body.style.height = window.navigator.standalone ? '100vh' : '100dvh';
 
-let width = inflate(window.navigator.standalone ? window.outerWidth : window.innerWidth);
-let height = inflate(window.navigator.standalone ? window.outerHeight : window.innerHeight);
+let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
+let height = window.navigator.standalone ? window.outerHeight : window.innerHeight;
 const ratio = (1.6/1);
 
 if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalone) {
   width = (height/ratio);
 };
+
+export const pusher = height < 852 ? 852 - height : 0;
+console.log('pusher', pusher);
+
+width = inflate(width);
+height = inflate(height);
 
 const config = {
   type: Phaser.AUTO,

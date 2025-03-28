@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { Storage } from '../Storage';
 import { SCALE, scale, deflate, getRandom } from '../globals';
+import { pusher } from '../game';
 
 const TENS = 0;
 const UNITS = 1;
@@ -200,7 +201,7 @@ export class FrappyScene extends Scene {
 
     this.floors = [floor1, floor2, floor3];
 
-    floor1.y = (this.sys.game.config.height - scale(floor1.height));
+    floor1.y = (this.sys.game.config.height - scale(floor1.height) + pusher);
     floor2.y = floor1.y;
     floor3.y = floor2.y;
 
@@ -212,7 +213,7 @@ export class FrappyScene extends Scene {
     const background = this.add.image(0, 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
     const background2 = this.add.image(scale(background.width), 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
 
-    background.y = (this.sys.game.config.height - scale(background.height));
+    background.y = (this.sys.game.config.height - scale(background.height) + pusher);
     background2.y = background.y;
     
     return this;
