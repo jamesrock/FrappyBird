@@ -15,8 +15,6 @@ if(window.matchMedia('(min-width: 600px)').matches && !window.navigator.standalo
   width = (height/ratio);
 };
 
-
-
 const config = {
   type: Phaser.AUTO,
   parent: 'app',
