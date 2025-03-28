@@ -1,8 +1,14 @@
+html {
+  background-color: #7BC5CD;
+  height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
   color: white;
   background-color: black;
+  height: 100%;
 }
 
 #app {
@@ -14,8 +20,6 @@ body {
 }
 
 canvas {
-  /* height: 100%; */
   width: 100%;
-  /* object-fit: cover; */
   max-width: 650px;
 }
