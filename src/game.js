@@ -11,7 +11,8 @@ const maxWidth = 650;
 const displayHeight = window.navigator.standalone ? '100vh' : '100dvh';
 
 document.body.style.height = displayHeight;
-document.querySelector('#app').style.height = displayHeight;
+document.body.style.backgroundColor = window.navigator.standalone ? 'black' : 'white';
+// document.querySelector('#app').style.backgroundColor = ;
 // let ratio = window.navigator.standalone ? (window.outerHeight/window.outerWidth) : (2/1);
 let ratio = (2.167/1);
 let width = window.navigator.standalone ? window.outerWidth : window.innerWidth;
