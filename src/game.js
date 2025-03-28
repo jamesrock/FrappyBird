@@ -5,7 +5,7 @@ import { Main } from './scenes/Main';
 
 const displayHeight = window.navigator.standalone ? '100lvh' : '100dvh';
 document.documentElement.style.height = displayHeight;
-let ratio = (2.25/1);
+let ratio = (2.16/1);
 let width = 1200;
 let height = (width*ratio);
 
