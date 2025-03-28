@@ -35,11 +35,12 @@ const config = {
 };
 
 window.addEventListener('DOMContentLoaded', function() {
-  console.log(width, height);
+  console.log('standard', width, height);
+  console.log('client', window.document.body.clientWidth, window.document.body.clientHeight);
 });
 
 window.addEventListener('resize', function() {
-  console.log((window.innerWidth * window.devicePixelRatio), (window.innerHeight * window.devicePixelRatio));
+  console.log('resize', (window.innerWidth * window.devicePixelRatio), (window.innerHeight * window.devicePixelRatio));
 });
 
 new Game(config);
