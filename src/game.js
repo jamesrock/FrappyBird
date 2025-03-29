@@ -4,7 +4,8 @@ import { Opener } from './scenes/Opener';
 import { Main } from './scenes/Main';
 
 document.documentElement.style.height = window.navigator.standalone ? '100lvh' : '100dvh';
-let ratio = window.navigator.standalone ? (window.innerHeight / window.innerWidth) : (2.2/1);
+// let ratio = window.navigator.standalone ? (window.innerHeight / window.innerWidth) : (2.2/1);
+let ratio = (2.2/1);
 let width = 1200;
 let height = (width*ratio);
 
