@@ -1,6 +1,6 @@
 {
-  "name": "template-vite",
-  "version": "0.0.0",
+  "name": "phaser-frappybird",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "start": "vite",
