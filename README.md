@@ -1,4 +1,4 @@
-## FrappyBird
+## Frappy Bird
 
 Built using [Phaser](https://phaser.io) with support from [Capacitor](https://capacitorjs.com) and [Vite](https://vitejs.dev/).
 

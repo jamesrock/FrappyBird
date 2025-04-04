@@ -8,9 +8,12 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.2.0",
     "vite": "^5.1.6"
   },
   "dependencies": {
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/ios": "^7.2.0",
     "phaser": "^3.80.1"
   }
 }
