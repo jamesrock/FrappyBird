@@ -32,7 +32,7 @@ main {
 }
 
 .wordy {
-  height: 100%;
+  height: 100svh;
   display: flex;
   justify-content: center;
   align-items: center;
