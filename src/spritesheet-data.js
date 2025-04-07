@@ -1,4 +1,4 @@
-export const spritesheet = {
+export const spritesheetData = {
   frames: [
     {
       filename: 'medal-0',

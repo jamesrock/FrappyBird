@@ -1,4 +1,4 @@
-import { spritesheet } from '../spritesheet';
+import { spritesheetData } from '../spritesheet-data';
 import { FrappyScene } from './FrappyScene';
 
 export class Preload extends FrappyScene {
@@ -9,13 +9,12 @@ export class Preload extends FrappyScene {
   };
   preload() {
       
-    this.load.atlas('spritesheet', 'spritesheet.png', spritesheet);
-    this.load.setPath('audio');
-    this.load.audio('die', 'die.mp3');
-    this.load.audio('hit', 'hit.mp3');
-    this.load.audio('point', 'point.mp3');
-    this.load.audio('swoosh', 'swoosh.mp3');
-    this.load.audio('wing', 'wing.mp3');
+    this.load.atlas('spritesheet', 'assets/spritesheet.png', spritesheetData);
+    this.load.audio('die', 'assets/audio/die.mp3');
+    this.load.audio('hit', 'assets/audio/hit.mp3');
+    this.load.audio('point', 'assets/audio/point.mp3');
+    this.load.audio('swoosh', 'assets/audio/swoosh.mp3');
+    this.load.audio('wing', 'assets/audio/wing.mp3');
 
   };
   create() {
