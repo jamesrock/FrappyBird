@@ -1,5 +1,5 @@
 html {
-  height: 100vh;
+  height: 100dvh;
 }
 
 body {
@@ -32,7 +32,6 @@ main {
 }
 
 .wordy {
-  height: 100svh;
   display: flex;
   justify-content: center;
   align-items: center;
