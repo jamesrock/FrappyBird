@@ -1,4 +1,4 @@
-import 'app.css';
+import './app.css';
 import { Game } from 'phaser';
 import { Preload } from './scenes/Preload';
 import { Opener } from './scenes/Opener';
