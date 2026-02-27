@@ -1,5 +1,5 @@
 import { Scene } from 'phaser';
-import { Storage } from '../Storage';
+import { Storage } from '@jamesrock/rockjs';
 import { SCALE, scale, deflate, getRandom } from '../globals';
 
 const TENS = 0;
@@ -7,14 +7,14 @@ const UNITS = 1;
 
 export class FrappyScene extends Scene {
   constructor(key) {
-    
+
     super(key);
     this.storage = new Storage('me.jamesrock.frappybird');
     this.best = this.storage.get('best') || 0;
 
   };
   createScores() {
-    
+
     this.scoreTens = this.add.sprite(0, 0, 'scoreTens').setScale(SCALE).setDisplayOrigin(0, 0);
     this.scoreUnits = this.add.sprite(0, 0, 'scoreUnits').setScale(SCALE).setDisplayOrigin(0, 0);
 
@@ -29,7 +29,7 @@ export class FrappyScene extends Scene {
     let scoreY = scale(50);
     let medalFrame = 0;
     let medalTarget = this.points;
-    
+
     this.scoreTens.setTexture('spritesheet', `digit-${scoreValues[TENS]}`);
     this.scoreUnits.setTexture('spritesheet', `digit-${scoreValues[UNITS]}`);
 
@@ -153,9 +153,9 @@ export class FrappyScene extends Scene {
 
     const firstPipeGroup = this.pipes[0];
     const lastPipeGroup = this.pipes[this.pipes.length - 1];
-    
+
     this.point.x -= movement;
-    
+
     this.pipes.forEach((pipeGroup) => {
       pipeGroup[0].x -= movement;
       pipeGroup[1].x -= movement;
@@ -208,18 +208,18 @@ export class FrappyScene extends Scene {
 
   };
   createBackgrounds() {
-    
+
     const background = this.add.image(0, 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
     const background2 = this.add.image(scale(background.width), 0, 'spritesheet', 'background').setScale(SCALE).setDisplayOrigin(0, 0);
 
     background.y = (this.sys.game.config.height - scale(background.height));
     background2.y = background.y;
-    
+
     return this;
 
   };
   createAnimations() {
-    
+
     this.anims.create({ key: 'fly', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'frappy-', end: 2, zeroPad: 0 }), repeat: -1, yoyo: true });
     this.anims.create({ key: 'number', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'digit-', end: 9, zeroPad: 0 }), repeat: 0 });
     this.anims.create({ key: 'medal', frames: this.anims.generateFrameNames('spritesheet', { prefix: 'medal-', end: 3, zeroPad: 0 }), repeat: 0 });
@@ -231,7 +231,7 @@ export class FrappyScene extends Scene {
 
     this.entireScoreBoard = this.add.container();
     this.entireScoreBoard.y = scale(140);
-    
+
     this.gameOver = this.add.image(this.sys.game.config.width/2, scale(90), 'spritesheet', 'game-over').setScale(SCALE);
     this.scoreBoard = this.add.image(this.sys.game.config.width/2, 0, 'spritesheet', 'scoreboard').setScale(SCALE);
     this.okButton = this.add.image((this.sys.game.config.width/2) - scale(25), 0, 'spritesheet', 'ok-button').setScale(SCALE);
@@ -239,7 +239,7 @@ export class FrappyScene extends Scene {
 
     this.okButton.y = (this.sys.game.config.height - scale(120));
     this.shareButton.y = this.okButton.y;
-    
+
     this.medal = this.add.sprite(0, 0, 'medal').setScale(SCALE);
     this.medal.x = (this.sys.game.config.width/2) - scale(32);
     this.medal.y = scale(3);
@@ -274,12 +274,12 @@ export class FrappyScene extends Scene {
     });
 
     this.entireScoreBoard.add([
-      this.scoreBoard, 
-      this.medal, 
-      this.newBest, 
-      this.scoreBoardTens, 
-      this.scoreBoardUnits, 
-      this.bestTens, 
+      this.scoreBoard,
+      this.medal,
+      this.newBest,
+      this.scoreBoardTens,
+      this.scoreBoardUnits,
+      this.bestTens,
       this.bestUnits
     ]);
 
